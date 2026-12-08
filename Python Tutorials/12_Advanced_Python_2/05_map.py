@@ -14,6 +14,7 @@ sqList = map(square,l) #  map returns a map object
 #        ↑           ↑
 #   what to do    what to do it ON
 print(list(sqList)) # converting that map obj into list
+print(tuple(sqList)) # () b/c map object = one-time-use stream, not a reusable collection
 
 # CAN BE DONE WITH LIST COMPREHENSIONS, DIFF IN NOTES
 #list comp way:

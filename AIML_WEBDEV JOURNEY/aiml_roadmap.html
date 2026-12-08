@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML & Web Dev Roadmap — All Phases</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #7d8590;
+    --text-dim: #484f58;
+    --accent-blue: #58a6ff;
+    --accent-green: #3fb950;
+    --accent-orange: #d29922;
+    --accent-red: #f85149;
+    --accent-purple: #a371f7;
+    --accent-cyan: #39d353;
+    --tag-must: #da3633;
+    --tag-high: #e3b341;
+    --tag-medium: #1f6feb;
+    --easy: #3fb950;
+    --medium: #d29922;
+    --hard: #f85149;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    height: 52px;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-right: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .nav-btn:hover { background: var(--surface2); color: var(--text); }
+  .nav-btn.active { background: var(--accent-blue); color: #fff; font-weight: 600; }
+  .nav-btn.done { color: var(--accent-green); }
+  .nav-btn.done.active { background: var(--accent-green); color: #000; }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  .phase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 20px;
+  }
+  .phase-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  .phase-badge.done-badge .dot { background: var(--accent-green); }
+
+  .phase-title {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+
+  .phase-meta {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .phase-meta .sep { color: var(--text-dim); }
+  .phase-meta .count {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent-blue);
+  }
+  .done-banner {
+    background: rgba(63,185,80,0.08);
+    border: 1px solid rgba(63,185,80,0.3);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent-green);
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  /* SUBTOPIC */
+  .subtopic { margin-bottom: 44px; }
+
+  .subtopic-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .subtopic-tag {
+    background: var(--accent-blue);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+  }
+
+  .subtopic-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .know-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .know-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 6px;
+  }
+  .know-text {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .know-text span { color: var(--text); }
+
+  /* TABLE */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  thead tr {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  thead th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  thead th:first-child { width: 40px; text-align: center; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+
+  tbody td {
+    padding: 11px 16px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  tbody td:first-child {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* PLATFORM BADGE */
+  .plat {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .plat-yt  { background: #ff4444; color: #fff; }
+  .plat-fcc { background: #0a0a23; color: #00b9ff; border: 1px solid #00b9ff; }
+  .plat-kag { background: #20beff; color: #000; }
+  .plat-hf  { background: #ff9d00; color: #000; }
+  .plat-pp  { background: var(--surface2); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+  .plat-mdn { background: #000; color: #fff; border: 1px solid #444; }
+  .plat-npm { background: #cb3837; color: #fff; }
+  .plat-sk  { background: #f89939; color: #000; }
+  .plat-tf  { background: #ff6f00; color: #fff; }
+  .plat-pt  { background: #ee4c2c; color: #fff; }
+  .plat-lc  { background: #ffa116; color: #000; }
+
+  /* DIFFICULTY */
+  .easy   { color: var(--easy); font-weight: 500; }
+  .medium { color: var(--medium); font-weight: 500; }
+  .hard   { color: var(--hard); font-weight: 500; }
+
+  /* PRIORITY */
+  .pri {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 5px;
+  }
+  .pri::before { content: '•'; font-size: 14px; }
+  .pri-must { background: rgba(218,54,51,0.15); color: var(--tag-must); }
+  .pri-high { background: rgba(227,179,65,0.15); color: var(--tag-high); }
+  .pri-med  { background: rgba(31,111,235,0.15); color: var(--accent-blue); }
+
+  /* PHASE HIDDEN */
+  .phase { display: none; }
+  .phase.active { display: block; }
+
+  /* SUMMARY BOX */
+  .summary-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 44px;
+  }
+  .summary-box h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 14px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .summary-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .summary-item .s-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .summary-item .s-val { font-size: 16px; font-weight: 700; color: var(--text); }
+
+  /* SCROLL TO TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--accent-blue);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    transition: transform 0.15s;
+  }
+  .scroll-top:hover { transform: translateY(-2px); }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--border);
+    z-index: 99;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent-blue);
+    transition: width 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-label">AI/ML ROADMAP</span>
+  <button class="nav-btn done" onclick="showPhase(1)">Phase 1 ✓</button>
+  <button class="nav-btn active" onclick="showPhase(2)">Phase 2</button>
+  <button class="nav-btn" onclick="showPhase(3)">Phase 3</button>
+  <button class="nav-btn" onclick="showPhase(4)">Phase 4</button>
+  <button class="nav-btn" onclick="showPhase(5)">Phase 5</button>
+  <button class="nav-btn" onclick="showPhase(6)">Phase 6</button>
+  <button class="nav-btn" onclick="showPhase(7)">Phase 7</button>
+  <button class="nav-btn" onclick="showPhase(8)">Phase 8</button>
+  <button class="nav-btn" onclick="showPhase(9)">Phase 9</button>
+</nav>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:11%"></div></div>
+
+<main class="main">
+
+<!-- ============================= PHASE 1 ============================= -->
+<div class="phase active" id="phase-1">
+  <div class="phase-badge done-badge"><span class="dot"></span>Phase 1 of 9 · Completed</div>
+  <h1 class="phase-title">HTML & CSS</h1>
+  <div class="phase-meta">
+    <span>Foundation Web Skills</span><span class="sep">·</span>
+    <span>freeCodeCamp + MDN + YouTube</span><span class="sep">·</span>
+    <span class="count">✓ Done</span>
+  </div>
+  <div class="done-banner">
+    ✅ You've already completed this phase! Skip ahead to Phase 2 — JavaScript.
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header">
+      <span class="subtopic-tag">Subtopic 1</span>
+      <span class="subtopic-title">HTML Fundamentals</span>
+    </div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Semantic tags</span> · <span>Forms & inputs</span> · <span>Tables</span> · <span>Meta tags & SEO basics</span> · <span>Accessibility (alt, aria)</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Project</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Build a personal bio page using semantic HTML</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Create a contact form with all input types</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>fCC Responsive Web Design — Survey Form</td><td><span class="plat plat-fcc">FCC</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header">
+      <span class="subtopic-tag">Subtopic 2</span>
+      <span class="subtopic-title">CSS Styling & Box Model</span>
+    </div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Box model</span> · <span>Selectors & specificity</span> · <span>Pseudo-classes</span> · <span>Transitions & hover effects</span> · <span>CSS variables</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Project</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Style a card component with hover animations</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>fCC Product Landing Page</td><td><span class="plat plat-fcc">FCC</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header">
+      <span class="subtopic-tag">Subtopic 3</span>
+      <span class="subtopic-title">Flexbox & Grid</span>
+    </div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>flex-direction, justify-content, align-items</span> · <span>grid-template-columns/rows</span> · <span>gap</span> · <span>Responsive grid layouts</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Project</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Build a photo gallery using CSS Grid</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Flexbox navbar + hero layout</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Flexbox Froggy (all 24 levels)</td><td><span class="plat plat-mdn">MDN</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PHASE 2 ============================= -->
+<div class="phase" id="phase-2">
+  <div class="phase-badge"><span class="dot"></span>Phase 2 of 9 · Currently Doing</div>
+  <h1 class="phase-title">JavaScript</h1>
+  <div class="phase-meta">
+    <span>Placement-Focused</span><span class="sep">·</span>
+    <span>freeCodeCamp + YouTube + MDN</span><span class="sep">·</span>
+    <span class="count">32 Tasks</span><span class="sep">·</span>
+    <span>3–4 Weeks</span>
+  </div>
+
+  <div class="summary-box">
+    <h3>⚡ Phase Summary</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="s-label">Total Tasks</div><div class="s-val">32</div></div>
+      <div class="summary-item"><div class="s-label">Duration</div><div class="s-val">3–4 wks</div></div>
+      <div class="summary-item"><div class="s-label">Must Do</div><div class="s-val">18</div></div>
+      <div class="summary-item"><div class="s-label">Final Project</div><div class="s-val">Weather App</div></div>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 1</span><span class="subtopic-title">Variables, Data Types & Functions</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>var / let / const</span> · <span>String, Number, Boolean, null, undefined</span> · <span>Function declarations vs expressions</span> · <span>Arrow functions</span> · <span>Scope & hoisting</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>fCC Basic JS — complete all exercises</td><td><span class="plat plat-fcc">FCC</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Write 5 arrow functions: math ops, string reversal, palindrome check</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Explain hoisting with 3 code examples</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 2</span><span class="subtopic-title">Arrays & Objects</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>map, filter, reduce, find, forEach</span> · <span>Object creation & methods</span> · <span>Destructuring</span> · <span>Spread operator</span> · <span>Template literals</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Use map/filter/reduce on a student marks array</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Destructure a nested API response object</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Spread operator: merge 2 arrays + 2 objects</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>fCC ES6 section — destructuring + spread</td><td><span class="plat plat-fcc">FCC</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 3</span><span class="subtopic-title">Loops</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>for, while, do-while</span> · <span>for...of, for...in</span> · <span>forEach on arrays</span> · <span>break & continue</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>FizzBuzz using for loop</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Sum of all elements in a 2D array using nested loops</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>3</td><td>Loop through an object's keys using for...in</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 4</span><span class="subtopic-title">DOM Manipulation & Events</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>getElementById, querySelector</span> · <span>innerHTML, textContent, style</span> · <span>addEventListener — click, input, submit</span> · <span>createElement, appendChild</span> · <span>Event delegation</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Build a counter app (increment / decrement / reset)</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Build a To-Do list (add, delete, mark done) — DOM only</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Color switcher on button click</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>4</td><td>Live character counter in a textarea</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 5</span><span class="subtopic-title">Async JS — Fetch, Promises, async/await</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Callbacks & callback hell</span> · <span>Promise .then/.catch</span> · <span>async/await syntax</span> · <span>Fetch API</span> · <span>Error handling with try/catch</span> · <span>JSON.parse / JSON.stringify</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Fetch a public API (JSONPlaceholder) and display users in a list</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Weather App — use OpenWeatherMap API with async/await</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Chain 2 promises: fetch user → fetch their posts</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>fCC Fetch section exercises</td><td><span class="plat plat-fcc">FCC</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 6</span><span class="subtopic-title">ES6+ Modern JavaScript</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Destructuring (arrays & objects)</span> · <span>Spread & rest operator</span> · <span>Template literals</span> · <span>Default parameters</span> · <span>Optional chaining ?.</span> · <span>Nullish coalescing ??</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Refactor old JS code to use ES6 features</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Build a utility functions library using ES6</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PHASE 3 ============================= -->
+<div class="phase" id="phase-3">
+  <div class="phase-badge"><span class="dot"></span>Phase 3 of 9</div>
+  <h1 class="phase-title">React</h1>
+  <div class="phase-meta">
+    <span>Frontend Framework</span><span class="sep">·</span>
+    <span>Cohort 2.0 + YouTube + Docs</span><span class="sep">·</span>
+    <span class="count">22 Tasks</span><span class="sep">·</span>
+    <span>1 Week</span>
+  </div>
+
+  <div class="summary-box">
+    <h3>⚡ Phase Summary</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="s-label">Total Tasks</div><div class="s-val">22</div></div>
+      <div class="summary-item"><div class="s-label">Duration</div><div class="s-val">1 week</div></div>
+      <div class="summary-item"><div class="s-label">Must Do</div><div class="s-val">14</div></div>
+      <div class="summary-item"><div class="s-label">Final Project</div><div class="s-val">GitHub Finder</div></div>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 1</span><span class="subtopic-title">Components & JSX</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Functional components</span> · <span>JSX syntax rules</span> · <span>Rendering lists with .map()</span> · <span>Conditional rendering</span> · <span>Component composition</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Create a Card, Navbar, Footer component from scratch</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Render a list of 10 products dynamically from an array</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Conditional render: show login vs dashboard based on flag</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 2</span><span class="subtopic-title">Props & State</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Passing props (parent → child)</span> · <span>useState hook</span> · <span>State immutability</span> · <span>Lifting state up</span> · <span>Controlled inputs</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Build a counter with useState (increment/decrement)</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Controlled form: capture name + email, display on submit</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Pass product data as props from parent, display in child card</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>Shopping cart: add items, update quantity, total price</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 3</span><span class="subtopic-title">Hooks — useEffect & More</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>useEffect with dependencies</span> · <span>Fetching data on mount</span> · <span>Cleanup function</span> · <span>useRef</span> · <span>Side effects</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Fetch users from JSONPlaceholder on component mount</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Search filter — useEffect fires on input change</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Timer with useEffect + cleanup (clear interval)</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 4</span><span class="subtopic-title">Routing & API Integration</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>React Router v6</span> · <span>useNavigate, useParams</span> · <span>Fetch API data → display in React</span> · <span>Loading & error states</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Multi-page app: Home, About, Contact with React Router</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>GitHub Profile Finder — fetch and display user repos</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Dynamic route: /user/:id → show user detail page</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PHASE 4 ============================= -->
+<div class="phase" id="phase-4">
+  <div class="phase-badge"><span class="dot"></span>Phase 4 of 9</div>
+  <h1 class="phase-title">Backend Basics</h1>
+  <div class="phase-meta">
+    <span>Node.js · Express · MongoDB</span><span class="sep">·</span>
+    <span>YouTube + Docs</span><span class="sep">·</span>
+    <span class="count">20 Tasks</span><span class="sep">·</span>
+    <span>1 Week</span>
+  </div>
+
+  <div class="summary-box">
+    <h3>⚡ Phase Summary</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="s-label">Total Tasks</div><div class="s-val">20</div></div>
+      <div class="summary-item"><div class="s-label">Duration</div><div class="s-val">1 week</div></div>
+      <div class="summary-item"><div class="s-label">Must Do</div><div class="s-val">12</div></div>
+      <div class="summary-item"><div class="s-label">Final Project</div><div class="s-val">REST API + DB</div></div>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 1</span><span class="subtopic-title">Node.js & Express Basics</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>What is Node.js + npm</span> · <span>Creating a server</span> · <span>Express app setup</span> · <span>Routing: GET, POST, PUT, DELETE</span> · <span>Middleware concept</span> · <span>nodemon setup</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Hello World server in Node.js (without Express)</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Set up an Express app with 3 routes</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Add custom middleware: log request method + URL</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>Serve static files using express.static</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 2</span><span class="subtopic-title">REST APIs</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>CRUD operations</span> · <span>Route params & query params</span> · <span>req.body, res.json()</span> · <span>HTTP status codes</span> · <span>Testing with Postman/Thunder Client</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Build a Notes REST API (GET/POST/PUT/DELETE) using in-memory array</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Add route params: GET /notes/:id</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Test all endpoints in Postman + document them</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 3</span><span class="subtopic-title">MongoDB Basics</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>What is NoSQL vs SQL</span> · <span>MongoDB Atlas setup</span> · <span>Mongoose ODM</span> · <span>Schema & Model</span> · <span>find, findById, save, deleteOne</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Connect Express app to MongoDB Atlas</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Create a User schema + model in Mongoose</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Full CRUD API for a Blog (title, content, author) with MongoDB</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>Add .env file for MongoDB URI (dotenv)</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 4</span><span class="subtopic-title">Calling External APIs from Backend</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>axios library</span> · <span>Making API calls inside Express routes</span> · <span>Forwarding response to client</span> · <span>API key security via .env</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Backend route calls NewsAPI → returns results to React frontend</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Hide API key in .env, test that it works from Postman</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PHASE 5 ============================= -->
+<div class="phase" id="phase-5">
+  <div class="phase-badge"><span class="dot"></span>Phase 5 of 9</div>
+  <h1 class="phase-title">Python</h1>
+  <div class="phase-meta">
+    <span>AI/ML Foundation</span><span class="sep">·</span>
+    <span>Harry's Video + Practice</span><span class="sep">·</span>
+    <span class="count">28 Tasks</span><span class="sep">·</span>
+    <span>4–6 Weeks</span>
+  </div>
+
+  <div class="summary-box">
+    <h3>⚡ Phase Summary</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="s-label">Total Tasks</div><div class="s-val">28</div></div>
+      <div class="summary-item"><div class="s-label">Duration</div><div class="s-val">4–6 wks</div></div>
+      <div class="summary-item"><div class="s-label">Must Do</div><div class="s-val">18</div></div>
+      <div class="summary-item"><div class="s-label">Final Project</div><div class="s-val">Data Analyser CLI</div></div>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 1</span><span class="subtopic-title">Python Fundamentals</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Variables, data types</span> · <span>f-strings</span> · <span>if/elif/else</span> · <span>for/while loops</span> · <span>Functions + default args</span> · <span>*args, **kwargs</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Write 10 basic programs: fibonacci, factorial, prime checker</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Simple calculator using functions and user input</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Harry's Python video: follow along + write all programs</td><td><span class="plat plat-yt">YT</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>Number guessing game with loops</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 2</span><span class="subtopic-title">Lists, Dicts, Tuples & Sets</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>List comprehensions</span> · <span>Dict operations</span> · <span>Tuple immutability</span> · <span>Set operations (union, intersection)</span> · <span>Nested data structures</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>List comprehension: squares, evens, filtered words</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Word frequency counter using a dictionary</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Student grade book: dict of dicts, compute averages</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>Use sets to find common elements between 2 student lists</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 3</span><span class="subtopic-title">File Handling</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>open(), read(), write()</span> · <span>with statement</span> · <span>Reading CSVs with csv module</span> · <span>JSON file read/write</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Read a text file, count words and lines</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Read a CSV of student marks → compute average per student</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Save quiz scores to a JSON file, reload and display</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 4</span><span class="subtopic-title">OOP — Classes & Objects</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>class, __init__</span> · <span>Instance vs class variables</span> · <span>Inheritance</span> · <span>__str__, __repr__</span> · <span>Encapsulation basics</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Create a BankAccount class: deposit, withdraw, balance</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Animal → Dog/Cat inheritance + speak() method override</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Student management system using OOP</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 5</span><span class="subtopic-title">NumPy, Pandas & Matplotlib</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>NumPy arrays, reshape, operations</span> · <span>Pandas DataFrame: read_csv, head, describe</span> · <span>Filtering, groupby</span> · <span>Matplotlib: line, bar, scatter plots</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>NumPy: create arrays, reshape, slice, compute stats</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Load Titanic CSV with Pandas, explore shape/head/info/describe</td><td><span class="plat plat-kag">KAG</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Plot salary distribution with Matplotlib histogram</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>Mini EDA on any CSV: 5 charts + 5 observations</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PHASE 6 ============================= -->
+<div class="phase" id="phase-6">
+  <div class="phase-badge"><span class="dot"></span>Phase 6 of 9</div>
+  <h1 class="phase-title">Data Science</h1>
+  <div class="phase-meta">
+    <span>Pandas · Seaborn · SQL · Statistics</span><span class="sep">·</span>
+    <span>Kaggle + YouTube</span><span class="sep">·</span>
+    <span class="count">24 Tasks</span><span class="sep">·</span>
+    <span>3–4 Weeks</span>
+  </div>
+
+  <div class="summary-box">
+    <h3>⚡ Phase Summary</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="s-label">Total Tasks</div><div class="s-val">24</div></div>
+      <div class="summary-item"><div class="s-label">Duration</div><div class="s-val">3–4 wks</div></div>
+      <div class="summary-item"><div class="s-label">Must Do</div><div class="s-val">16</div></div>
+      <div class="summary-item"><div class="s-label">Final Project</div><div class="s-val">Full EDA Project</div></div>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 1</span><span class="subtopic-title">Data Cleaning with Pandas</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Handling nulls — dropna, fillna</span> · <span>Removing duplicates</span> · <span>Renaming columns</span> · <span>Data type conversion</span> · <span>Filtering rows</span> · <span>apply() with lambda</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Clean the Titanic dataset: handle nulls, drop irrelevant cols</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Standardize a messy real-estate CSV (types, nulls, dupes)</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Use apply() + lambda to create derived columns</td><td><span class="plat plat-kag">KAG</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 2</span><span class="subtopic-title">Data Visualization</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Seaborn: heatmap, pairplot, boxplot, violin</span> · <span>Matplotlib subplots</span> · <span>Choosing right chart for data</span> · <span>Labels, titles, legends</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Correlation heatmap of a dataset</td><td><span class="plat plat-kag">KAG</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Survival rate by class (Titanic) — grouped bar chart</td><td><span class="plat plat-kag">KAG</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Seaborn pairplot on Iris dataset</td><td><span class="plat plat-kag">KAG</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>4</td><td>Complete EDA: 8+ charts, story with observations</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 3</span><span class="subtopic-title">SQL Basics</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>SELECT, WHERE, ORDER BY</span> · <span>GROUP BY + HAVING</span> · <span>INNER JOIN, LEFT JOIN</span> · <span>COUNT, SUM, AVG, MAX, MIN</span> · <span>Subqueries</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Kaggle SQL course — all lessons (Introduction to SQL)</td><td><span class="plat plat-kag">KAG</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Write 10 SQL queries on a sales database</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>JOIN customers + orders tables, find top 5 customers</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>Advanced SQL: Kaggle Advanced SQL course</td><td><span class="plat plat-kag">KAG</span></td><td class="hard">Hard</td><td><span class="pri pri-med">Medium</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 4</span><span class="subtopic-title">Basic Statistics</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Mean, median, mode, std deviation</span> · <span>Variance</span> · <span>Correlation vs causation</span> · <span>Normal distribution</span> · <span>Percentiles & quartiles</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Compute all stats manually and with pandas .describe()</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Find correlation between age and salary in a dataset</td><td><span class="plat plat-kag">KAG</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Plot a normal distribution + mark mean & std deviations</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PHASE 7 ============================= -->
+<div class="phase" id="phase-7">
+  <div class="phase-badge"><span class="dot"></span>Phase 7 of 9</div>
+  <h1 class="phase-title">Machine Learning</h1>
+  <div class="phase-meta">
+    <span>Scikit-learn · Algorithms · Model Evaluation</span><span class="sep">·</span>
+    <span>Kaggle + YouTube + Papers</span><span class="sep">·</span>
+    <span class="count">30 Tasks</span><span class="sep">·</span>
+    <span>8–10 Weeks</span>
+  </div>
+
+  <div class="summary-box">
+    <h3>⚡ Phase Summary — Vibe Coding Starts Here! 🔥</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="s-label">Total Tasks</div><div class="s-val">30</div></div>
+      <div class="summary-item"><div class="s-label">Duration</div><div class="s-val">8–10 wks</div></div>
+      <div class="summary-item"><div class="s-label">Must Do</div><div class="s-val">22</div></div>
+      <div class="summary-item"><div class="s-label">Final Project</div><div class="s-val">ML Web App</div></div>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 1</span><span class="subtopic-title">ML Fundamentals</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>What is ML</span> · <span>Supervised vs Unsupervised vs Reinforcement</span> · <span>Training vs Testing sets</span> · <span>Overfitting / Underfitting</span> · <span>Bias-Variance tradeoff</span> · <span>Feature engineering basics</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Write a 1-page explanation of supervised vs unsupervised with examples</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Demonstrate overfitting with a polynomial regression example</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Kaggle Intro to ML course — all lessons</td><td><span class="plat plat-kag">KAG</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 2</span><span class="subtopic-title">Linear & Logistic Regression</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Linear Regression: cost function, gradient descent</span> · <span>Logistic Regression: sigmoid, binary classification</span> · <span>Feature scaling</span> · <span>train_test_split</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Predict house prices using Linear Regression (sklearn)</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Titanic survival prediction with Logistic Regression</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Implement Linear Regression from scratch (pure Python)</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 3</span><span class="subtopic-title">Decision Trees & Random Forest</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Gini impurity & entropy</span> · <span>Decision Tree depth & pruning</span> · <span>Random Forest: bagging concept</span> · <span>Feature importance</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Classify Iris dataset using Decision Tree, visualize the tree</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Random Forest on Titanic + compare accuracy vs Logistic Reg</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Plot feature importance for Random Forest model</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 4</span><span class="subtopic-title">K-Means Clustering</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Unsupervised learning</span> · <span>K-Means algorithm</span> · <span>Choosing K — Elbow method</span> · <span>Cluster visualization</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Customer segmentation using K-Means on Mall dataset</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Find optimal K using Elbow method + visualize clusters</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 5</span><span class="subtopic-title">Model Evaluation</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Accuracy, Precision, Recall, F1-Score</span> · <span>Confusion matrix</span> · <span>Cross-validation</span> · <span>ROC-AUC curve</span> · <span>MSE, RMSE, R² for regression</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Print confusion matrix + classification report for any classifier</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Cross-validate a model with k=5 folds</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Plot ROC curve for Logistic Regression</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>4</td><td>Kaggle Intermediate ML: all lessons (pipelines, validation)</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>5</td><td>End-to-end ML project: EDA → model → evaluation → push to GitHub</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PHASE 8 ============================= -->
+<div class="phase" id="phase-8">
+  <div class="phase-badge"><span class="dot"></span>Phase 8 of 9</div>
+  <h1 class="phase-title">Deep Learning</h1>
+  <div class="phase-meta">
+    <span>Neural Networks · CNN / NLP · TensorFlow or PyTorch</span><span class="sep">·</span>
+    <span>Kaggle + YouTube + HuggingFace</span><span class="sep">·</span>
+    <span class="count">26 Tasks</span><span class="sep">·</span>
+    <span>8–10 Weeks</span>
+  </div>
+
+  <div class="summary-box">
+    <h3>⚡ Phase Summary</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="s-label">Total Tasks</div><div class="s-val">26</div></div>
+      <div class="summary-item"><div class="s-label">Duration</div><div class="s-val">8–10 wks</div></div>
+      <div class="summary-item"><div class="s-label">Must Do</div><div class="s-val">18</div></div>
+      <div class="summary-item"><div class="s-label">Final Project</div><div class="s-val">CNN / NLP Model</div></div>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 1</span><span class="subtopic-title">Neural Network Basics</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Perceptron → MLP</span> · <span>Forward propagation</span> · <span>Backpropagation</span> · <span>Loss functions — CrossEntropy, MSE</span> · <span>Optimizers — SGD, Adam</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Build a simple neural network in pure NumPy (XOR problem)</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>2</td><td>MNIST digit classification — simple MLP in TensorFlow/Keras</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Compare SGD vs Adam optimizer on the same model</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>Kaggle Intro to Deep Learning — all lessons</td><td><span class="plat plat-kag">KAG</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 2</span><span class="subtopic-title">Activation Functions & Regularization</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>ReLU, Sigmoid, Tanh, Softmax</span> · <span>Dropout layer</span> · <span>Batch Normalization</span> · <span>L1/L2 regularization</span> · <span>Early stopping</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Add dropout layers to MNIST model — compare accuracy</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Plot training vs validation loss — identify overfitting</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Visualize ReLU vs Sigmoid activation curves</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 3</span><span class="subtopic-title">CNN — Computer Vision (Pick This or NLP)</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Convolution & filters</span> · <span>Pooling layers (MaxPool)</span> · <span>CNN architecture</span> · <span>Image augmentation</span> · <span>Transfer learning basics</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>CIFAR-10 image classification with a CNN</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Kaggle Computer Vision course — all lessons</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Use pretrained MobileNetV2 for your own image classifier</td><td><span class="plat plat-tf">TF</span></td><td class="hard">Hard</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>4</td><td>Deploy image classifier as a Flask API</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 4</span><span class="subtopic-title">NLP — Text & Language (Alternative)</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Tokenization, stopwords</span> · <span>TF-IDF</span> · <span>Word embeddings (Word2Vec)</span> · <span>RNN / LSTM basics</span> · <span>Text classification</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Sentiment analysis on IMDB reviews (TF-IDF + Logistic Reg)</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Kaggle NLP course — all lessons</td><td><span class="plat plat-kag">KAG</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>LSTM text classifier on any dataset</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 5</span><span class="subtopic-title">TensorFlow / PyTorch Basics</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Tensors</span> · <span>Model build: Sequential or nn.Module</span> · <span>Training loop</span> · <span>Saving & loading models</span> · <span>model.predict()</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Rebuild MNIST classifier in PyTorch (if using TF earlier)</td><td><span class="plat plat-pt">PT</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>2</td><td>Save model to .h5 or .pt + load and predict on new image</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Full DL project: dataset → model → evaluate → GitHub push</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PHASE 9 ============================= -->
+<div class="phase" id="phase-9">
+  <div class="phase-badge"><span class="dot"></span>Phase 9 of 9 · Final Boss 🏆</div>
+  <h1 class="phase-title">Generative AI</h1>
+  <div class="phase-meta">
+    <span>LLMs · LangChain · OpenAI API · HuggingFace</span><span class="sep">·</span>
+    <span>HuggingFace + YouTube + Docs</span><span class="sep">·</span>
+    <span class="count">24 Tasks</span><span class="sep">·</span>
+    <span>4–6 Weeks</span>
+  </div>
+
+  <div class="summary-box">
+    <h3>🏆 Final Phase — You're Building Real AI Apps!</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="s-label">Total Tasks</div><div class="s-val">24</div></div>
+      <div class="summary-item"><div class="s-label">Duration</div><div class="s-val">4–6 wks</div></div>
+      <div class="summary-item"><div class="s-label">Must Do</div><div class="s-val">18</div></div>
+      <div class="summary-item"><div class="s-label">Final Project</div><div class="s-val">AI Full-Stack App</div></div>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 1</span><span class="subtopic-title">How LLMs Work</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Transformer architecture (high level)</span> · <span>Attention mechanism</span> · <span>Pre-training vs Fine-tuning</span> · <span>Tokens and context window</span> · <span>Temperature, top-p sampling</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Read "Attention is All You Need" (intro + conclusion at minimum)</td><td><span class="plat plat-hf">HF</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Watch Andrej Karpathy's "Let's build GPT from scratch"</td><td><span class="plat plat-yt">YT</span></td><td class="hard">Hard</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>3</td><td>Write a 1-page summary: how LLMs generate text step by step</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 2</span><span class="subtopic-title">Prompt Engineering</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Zero-shot prompting</span> · <span>Few-shot prompting</span> · <span>Chain-of-thought</span> · <span>System prompts</span> · <span>Role prompting</span> · <span>Output formatting</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Complete Anthropic's Prompt Engineering tutorial</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Test zero-shot vs few-shot on a classification task</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Build a reusable prompt template library for 5 use cases</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 3</span><span class="subtopic-title">OpenAI / Claude API</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>API key setup</span> · <span>chat.completions.create()</span> · <span>System + user messages</span> · <span>Streaming responses</span> · <span>Token limits & pricing</span> · <span>Function calling</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Build a basic chatbot using OpenAI API (multi-turn conversation)</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Build a code reviewer: paste code → get feedback from API</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Build a Resume Analyzer: upload PDF → extract key info via API</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>4</td><td>Implement streaming so response appears word by word</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 4</span><span class="subtopic-title">LangChain Basics</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>LLMChain</span> · <span>PromptTemplates</span> · <span>Memory (ConversationBufferMemory)</span> · <span>Document loaders</span> · <span>RAG — Retrieval Augmented Generation</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Build a Q&A bot over a PDF using LangChain + FAISS + OpenAI</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Add conversation memory to a LangChain chatbot</td><td><span class="plat plat-pp">PP</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>RAG pipeline: load docs → embed → store → retrieve → answer</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 5</span><span class="subtopic-title">HuggingFace Basics</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Transformers library</span> · <span>pipeline() — easy inference</span> · <span>AutoModel, AutoTokenizer</span> · <span>Model Hub</span> · <span>Fine-tuning basics</span> · <span>Spaces for deployment</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Use HuggingFace pipeline() for: sentiment, summarization, translation</td><td><span class="plat plat-hf">HF</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>HuggingFace NLP course — Chapters 1–4</td><td><span class="plat plat-hf">HF</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Fine-tune a BERT model for binary text classification</td><td><span class="plat plat-hf">HF</span></td><td class="hard">Hard</td><td><span class="pri pri-high">High</span></td></tr>
+          <tr><td>4</td><td>Deploy a Gradio app on HuggingFace Spaces</td><td><span class="plat plat-hf">HF</span></td><td class="medium">Medium</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subtopic">
+    <div class="subtopic-header"><span class="subtopic-tag">Subtopic 6</span><span class="subtopic-title">Final AI App — Capstone</span></div>
+    <div class="know-box">
+      <div class="know-label">What to Know</div>
+      <div class="know-text"><span>Full stack AI app</span> · <span>React frontend + Node backend + OpenAI/LangChain</span> · <span>Deploy to Vercel / Railway</span> · <span>GitHub README + LinkedIn post</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Task / Exercise</th><th>Platform</th><th>Difficulty</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Build: AI Tutor Chatbot — subject-specific with memory + streaming</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>2</td><td>Deploy full-stack AI app (React + Express + AI API) to cloud</td><td><span class="plat plat-pp">PP</span></td><td class="hard">Hard</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>3</td><td>Write detailed GitHub README + record a demo video</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+          <tr><td>4</td><td>Post the project on LinkedIn with learnings</td><td><span class="plat plat-pp">PP</span></td><td class="easy">Easy</td><td><span class="pri pri-must">Must</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  function showPhase(n) {
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('phase-'+n).classList.add('active');
+    document.querySelectorAll('.nav-btn')[n-1].classList.add('active');
+    const pct = Math.round((n/9)*100);
+    document.getElementById('progressFill').style.width = pct+'%';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // keyboard nav
+  document.addEventListener('keydown', e => {
+    const active = document.querySelector('.nav-btn.active');
+    const btns = [...document.querySelectorAll('.nav-btn')];
+    const idx = btns.indexOf(active);
+    if (e.key === 'ArrowRight' && idx < 8) showPhase(idx+2);
+    if (e.key === 'ArrowLeft' && idx > 0) showPhase(idx);
+  });
+</script>
+</body>
+</html>

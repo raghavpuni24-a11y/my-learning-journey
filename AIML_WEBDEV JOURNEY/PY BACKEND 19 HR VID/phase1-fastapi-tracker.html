@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phase 1 — Core Framework Tracker</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #171a21;
+    --text: #e6e6e6;
+    --muted: #9aa0a6;
+    --accent: #4f8cff;
+    --done: #3ddc84;
+    --border: #262a33;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+  .video-ref {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+  }
+  .video-ref a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .video-ref a:hover {
+    text-decoration: underline;
+  }
+  .progress-wrap {
+    margin: 16px 0 28px;
+  }
+  .progress-bar-bg {
+    background: var(--border);
+    border-radius: 8px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: var(--done);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .progress-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+  .block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    padding: 16px 18px;
+  }
+  .block h2 {
+    font-size: 1.05rem;
+    margin: 0 0 4px;
+    color: var(--accent);
+  }
+  .block .timestamp {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-family: monospace;
+  }
+  .block .note {
+    color: var(--muted);
+    font-size: 0.83rem;
+    margin: 8px 0 10px;
+    line-height: 1.5;
+  }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    cursor: pointer;
+    user-select: none;
+    border-top: 1px solid var(--border);
+  }
+  .item:first-of-type {
+    border-top: none;
+  }
+  .item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--done);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .item span {
+    line-height: 1.4;
+    font-size: 0.92rem;
+  }
+  .item.checked span {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .milestone {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--done);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 24px;
+    font-size: 0.88rem;
+  }
+  .milestone strong {
+    color: var(--done);
+  }
+  .reset {
+    margin-top: 24px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+  .reset:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<h1>Phase 1 — Core Framework</h1>
+<div class="subtitle">FastAPI fundamentals: setup, routing, validation, CRUD</div>
+<div class="video-ref">
+  📺 <a href="https://www.youtube.com/watch?v=0sOvCWFmrtA" target="_blank">Python API Development - Comprehensive Course for Beginners (freeCodeCamp)</a> — covers 0:36 to 2:24
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 0 completed</div>
+</div>
+
+<div id="blocks"></div>
+
+<div class="milestone">
+  <strong>Phase 1 complete when:</strong> you can close the video and rebuild an in-memory
+  CRUD API from scratch — different resource than the video (e.g. "tasks" or "notes" instead
+  of "posts") — with Pydantic validation, proper status codes, and working Swagger docs, without
+  looking anything up except syntax errors.
+</div>
+
+<button class="reset" onclick="resetAll()">Reset all progress</button>
+
+<script>
+const data = [
+  {
+    title: "1. Environment Setup",
+    timestamp: "11:22 – 36:21",
+    note: "One-time setup — do this once properly so it doesn't slow you down later.",
+    items: [
+      "Python installed + verified (python --version)",
+      "VS Code installed + Python extension configured",
+      "Virtual environment created and activated (venv basics)",
+      "Installed FastAPI + Uvicorn with pip inside the venv"
+    ]
+  },
+  {
+    title: "2. Starting FastAPI & Path Operations",
+    timestamp: "36:21 – 53:22",
+    note: "The core mental model: how FastAPI maps a URL + method to a Python function.",
+    items: [
+      "Created first FastAPI app instance and ran it with uvicorn",
+      "Understand path operations (@app.get, @app.post etc)",
+      "Can explain what a 'path operation decorator' actually does",
+      "Tried path parameters (e.g. /posts/{id})"
+    ]
+  },
+  {
+    title: "3. Postman + HTTP Requests",
+    timestamp: "53:22 – 1:07:29",
+    note: "Postman is your testing tool for every route you build from here on — get comfortable with it now.",
+    items: [
+      "Postman installed and basic request sent",
+      "Understand GET vs POST vs PUT vs DELETE practically (not just theory)",
+      "Can send a request with a JSON body in Postman"
+    ]
+  },
+  {
+    title: "4. Schema Validation with Pydantic",
+    timestamp: "1:07:29 – 1:22:45",
+    note: "This is what separates FastAPI from plain Flask — don't skim this section.",
+    items: [
+      "Created a Pydantic model (BaseModel) for request body",
+      "Understand why Pydantic validates automatically (type hints)",
+      "Tested what happens when invalid data is sent (auto 422 error)"
+    ]
+  },
+  {
+    title: "5. CRUD Operations (in-memory array)",
+    timestamp: "1:22:45 – 2:10:31",
+    note: "The biggest chunk of Phase 1 — this is where it actually clicks. Type every line yourself.",
+    items: [
+      "Create — new item added to array via POST",
+      "Retrieve One — GET by id, understand path order matters",
+      "Retrieve All — GET full list",
+      "Update — PUT/PATCH modifying existing item",
+      "Delete — DELETE removing item by id",
+      "Changed response status codes manually (201, 204 etc)",
+      "Saved a Postman Collection to re-test routes quickly"
+    ]
+  },
+  {
+    title: "6. Docs & Wrap-up",
+    timestamp: "2:10:31 – 2:24:11",
+    note: "Quick section, but automatic docs are genuinely useful going forward.",
+    items: [
+      "Viewed automatic Swagger docs (/docs)",
+      "Viewed ReDoc alternative docs (/redoc)",
+      "Understand what packages got installed and why (requirements.txt)"
+    ]
+  },
+  {
+    title: "7. Rebuild Without Looking",
+    timestamp: "self-practice — no video",
+    note: "The real test. Close the video entirely and do this from memory.",
+    items: [
+      "Built a fresh in-memory CRUD API for a DIFFERENT resource (not posts)",
+      "All 5 CRUD routes working, tested in Postman",
+      "Pydantic model validating input correctly",
+      "Proper status codes used without checking notes",
+      "Swagger docs loading correctly at /docs"
+    ]
+  }
+];
+
+const STORAGE_KEY = "phase1_fastapi_progress";
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveProgress(progress) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch (e) {
+    console.error("Could not save progress:", e);
+  }
+}
+
+function render() {
+  const progress = loadProgress();
+  const container = document.getElementById("blocks");
+  container.innerHTML = "";
+  let total = 0, done = 0;
+
+  data.forEach((block, bIdx) => {
+    total += block.items.length;
+    const blockDiv = document.createElement("div");
+    blockDiv.className = "block";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = block.title;
+    blockDiv.appendChild(h2);
+
+    const ts = document.createElement("div");
+    ts.className = "timestamp";
+    ts.textContent = block.timestamp;
+    blockDiv.appendChild(ts);
+
+    const note = document.createElement("div");
+    note.className = "note";
+    note.textContent = block.note;
+    blockDiv.appendChild(note);
+
+    block.items.forEach((text, iIdx) => {
+      const key = `${bIdx}-${iIdx}`;
+      const checked = !!progress[key];
+      if (checked) done++;
+
+      const item = document.createElement("div");
+      item.className = "item" + (checked ? " checked" : "");
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = checked;
+      cb.addEventListener("change", () => {
+        const p = loadProgress();
+        p[key] = cb.checked;
+        saveProgress(p);
+        render();
+      });
+
+      const span = document.createElement("span");
+      span.textContent = text;
+
+      item.appendChild(cb);
+      item.appendChild(span);
+      item.addEventListener("click", (e) => {
+        if (e.target !== cb) {
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event("change"));
+        }
+      });
+
+      blockDiv.appendChild(item);
+    });
+
+    container.appendChild(blockDiv);
+  });
+
+  document.getElementById("progressFill").style.width = (total ? (done/total*100) : 0) + "%";
+  document.getElementById("progressLabel").textContent = `${done} / ${total} completed`;
+}
+
+function resetAll() {
+  if (confirm("Reset all progress?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    render();
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>

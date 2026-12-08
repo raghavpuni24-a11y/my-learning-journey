@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Python Backend Tracker</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #171a21;
+    --text: #e6e6e6;
+    --muted: #9aa0a6;
+    --accent: #4f8cff;
+    --done: #3ddc84;
+    --border: #262a33;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+  .progress-wrap {
+    margin: 16px 0 28px;
+  }
+  .progress-bar-bg {
+    background: var(--border);
+    border-radius: 8px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: var(--done);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .progress-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+  .phase {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    padding: 16px 18px;
+  }
+  .phase h2 {
+    font-size: 1.05rem;
+    margin: 0 0 4px;
+    color: var(--accent);
+  }
+  .phase .note {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+  }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--done);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .item span {
+    line-height: 1.4;
+  }
+  .item.checked span {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .priority {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 24px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .reset {
+    margin-top: 24px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+  .reset:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<h1>Python Backend Tracker</h1>
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 0 completed</div>
+</div>
+
+<div id="phases"></div>
+
+<div class="priority">
+  <strong>Priority note:</strong> Phase 1-3 = interview + project core, spend most time here.
+  Phase 4 = quick but non-skippable. Phase 5-6 = learn just enough to ship one
+  project end-to-end, don't rabbit-hole.
+</div>
+
+<button class="reset" onclick="resetAll()">Reset all progress</button>
+
+<script>
+const data = [
+  {
+    title: "Phase 1 — Core Framework",
+    items: [
+      "Intro to APIs, REST principles (routes, methods, status codes)",
+      "FastAPI basics — path params, query params, request body (Pydantic models)",
+      "Response models, validation, error handling (HTTPException)",
+      "Async vs sync routes — when to use async def"
+    ]
+  },
+  {
+    title: "Phase 2 — Database",
+    items: [
+      "SQLAlchemy basics — models, sessions, engine setup",
+      "CRUD operations — Create/Read/Update/Delete via ORM",
+      "Relationships (one-to-many, many-to-many) — basic level",
+      "Alembic (migrations) — enough to alter schema without breaking data",
+      "(Alt/optional) MongoDB + Motor/PyMongo for async NoSQL"
+    ]
+  },
+  {
+    title: "Phase 3 — Auth & Security",
+    items: [
+      "Password hashing (bcrypt/passlib)",
+      "JWT — token creation, verification, refresh tokens",
+      "OAuth2PasswordBearer flow (FastAPI's built-in auth pattern)",
+      "Protecting routes with dependency injection (Depends)"
+    ]
+  },
+  {
+    title: "Phase 4 — Structure & Practices",
+    items: [
+      "Project structure — routers, models, schemas, services separation",
+      "Environment variables (.env, python-dotenv)",
+      "CORS setup (needed once connecting React frontend)",
+      "Dependency injection basics (FastAPI's Depends system)"
+    ]
+  },
+  {
+    title: "Phase 5 — Extras (as-needed, not upfront)",
+    items: [
+      "File uploads",
+      "Background tasks",
+      "WebSockets (only if a project needs real-time)",
+      "Rate limiting / basic security headers"
+    ]
+  },
+  {
+    title: "Phase 6 — Deployment",
+    items: [
+      "Uvicorn/Gunicorn basics",
+      "Deploy to Render/Railway (free tier fine for portfolio projects)",
+      "Connecting deployed backend to deployed frontend (CORS + env vars in prod)"
+    ]
+  }
+];
+
+const STORAGE_KEY = "py_backend_tracker_progress";
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveProgress(progress) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch (e) {
+    console.error("Could not save progress:", e);
+  }
+}
+
+function render() {
+  const progress = loadProgress();
+  const container = document.getElementById("phases");
+  container.innerHTML = "";
+  let total = 0, done = 0;
+
+  data.forEach((phase, pIdx) => {
+    total += phase.items.length;
+    const phaseDiv = document.createElement("div");
+    phaseDiv.className = "phase";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = phase.title;
+    phaseDiv.appendChild(h2);
+
+    phase.items.forEach((text, iIdx) => {
+      const key = `${pIdx}-${iIdx}`;
+      const checked = !!progress[key];
+      if (checked) done++;
+
+      const item = document.createElement("div");
+      item.className = "item" + (checked ? " checked" : "");
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = checked;
+      cb.addEventListener("change", () => {
+        const p = loadProgress();
+        p[key] = cb.checked;
+        saveProgress(p);
+        render();
+      });
+
+      const span = document.createElement("span");
+      span.textContent = text;
+
+      item.appendChild(cb);
+      item.appendChild(span);
+      item.addEventListener("click", (e) => {
+        if (e.target !== cb) {
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event("change"));
+        }
+      });
+
+      phaseDiv.appendChild(item);
+    });
+
+    container.appendChild(phaseDiv);
+  });
+
+  document.getElementById("progressFill").style.width = (total ? (done/total*100) : 0) + "%";
+  document.getElementById("progressLabel").textContent = `${done} / ${total} completed`;
+}
+
+function resetAll() {
+  if (confirm("Reset all progress?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    render();
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>

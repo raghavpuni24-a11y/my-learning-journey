@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML + Web Dev Master Roadmap — Raghav</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-alt: #161b22;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --text-dim: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f0883e;
+    --code-bg: #1e242c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 24px 100px;
+  }
+  h1 {
+    color: #fff;
+    font-size: 2rem;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 14px;
+    margin-top: 0;
+  }
+  h1 + blockquote, h1 ~ blockquote:nth-of-type(1) {
+    margin-top: -6px;
+  }
+  h2 {
+    color: var(--accent);
+    font-size: 1.4rem;
+    margin-top: 46px;
+    padding: 10px 16px;
+    background: var(--bg-alt);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+  }
+  h3 {
+    color: var(--accent3);
+    font-size: 1.1rem;
+    margin-top: 28px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  p { color: var(--text); }
+  blockquote {
+    border-left: 3px solid var(--accent2);
+    margin: 12px 0;
+    padding: 6px 16px;
+    background: var(--bg-alt);
+    color: var(--text-dim);
+    border-radius: 0 4px 4px 0;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 30px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: var(--bg-alt);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    text-align: left;
+  }
+  th {
+    background: #1c2530;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  tr:hover td { background: #1a2029; }
+  code {
+    background: var(--code-bg);
+    color: #ffa657;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Fira Code', Consolas, monospace;
+    font-size: 0.88em;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    overflow-x: auto;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    color: var(--text);
+  }
+  ul, ol { padding-left: 26px; }
+  li { margin: 4px 0; }
+  li strong { color: #fff; }
+  a { color: var(--accent); }
+  ::selection { background: var(--accent); color: #000; }
+
+  /* Sticky nav / TOC */
+  #toc-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  #toc-panel {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    height: 100%;
+    background: var(--bg-alt);
+    border-left: 1px solid var(--border);
+    padding: 70px 18px 18px;
+    overflow-y: auto;
+    transition: right 0.25s ease;
+    z-index: 999;
+  }
+  #toc-panel.open { right: 0; }
+  #toc-panel a {
+    display: block;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 5px 0;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #21262d;
+  }
+  #toc-panel a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<button id="toc-toggle" onclick="document.getElementById('toc-panel').classList.toggle('open')">☰ Phases</button>
+<div id="toc-panel"></div>
+
+<h1>🚀 Complete AI/ML + Web Dev Syllabus — Raghav's Master Roadmap</h1>
+<blockquote>
+<p><strong>Start Date:</strong> April 22, 2026 | <strong>Pace:</strong> ~2 hrs/day | <strong>Total Duration:</strong> ~18 months
+Built for a <strong>complete beginner</strong> — zero assumptions, everything explained from scratch.</p>
+</blockquote>
+<hr />
+<h2>📌 HOW TO READ THIS SYLLABUS</h2>
+<ul>
+<li>Each phase has: <strong>Topics → Subtopics → Libraries/Tools → What you'll build</strong></li>
+<li>Timeline is in <strong>date format</strong> (Day X = calendar date)</li>
+<li>✅ = Already completed | 🔄 = Currently active | ⏳ = Upcoming</li>
+<li>Phases are <strong>sequential but some run parallel</strong> (marked clearly)</li>
+</ul>
+<hr />
+<h2>🗺️ PHASE OVERVIEW MAP</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Phase</th>
+<th>Track</th>
+<th>Duration</th>
+<th>Dates</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HTML &amp; CSS</td>
+<td>Web Dev</td>
+<td>—</td>
+<td>—</td>
+<td>✅ Done</td>
+</tr>
+<tr>
+<td>2</td>
+<td>JavaScript Fundamentals</td>
+<td>Web Dev</td>
+<td>28 days</td>
+<td>May 1 – May 28, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Advanced JavaScript</td>
+<td>Web Dev</td>
+<td>21 days</td>
+<td>May 29 – Jun 18, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>4</td>
+<td>React.js</td>
+<td>Web Dev</td>
+<td>21 days</td>
+<td>Jun 19 – Jul 9, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Node.js + Express + MongoDB</td>
+<td>Web Dev</td>
+<td>21 days</td>
+<td>Jul 10 – Jul 30, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Python Fundamentals</td>
+<td>Python</td>
+<td>35 days</td>
+<td>Apr 22 – May 26, 2026</td>
+<td>🔄 (Parallel)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Python Advanced + OOP</td>
+<td>Python</td>
+<td>21 days</td>
+<td>May 27 – Jun 16, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>8</td>
+<td>NumPy</td>
+<td>Data Science</td>
+<td>14 days</td>
+<td>Jul 31 – Aug 13, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Pandas</td>
+<td>Data Science</td>
+<td>21 days</td>
+<td>Aug 14 – Sep 3, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Data Visualization</td>
+<td>Data Science</td>
+<td>21 days</td>
+<td>Sep 4 – Sep 24, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>11</td>
+<td>SQL + Databases</td>
+<td>Data Science</td>
+<td>21 days</td>
+<td>Sep 25 – Oct 15, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Statistics &amp; Math for ML</td>
+<td>ML Foundation</td>
+<td>28 days</td>
+<td>Oct 16 – Nov 12, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ML Fundamentals + Scikit-learn</td>
+<td>Machine Learning</td>
+<td>42 days</td>
+<td>Nov 13 – Dec 24, 2026</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Feature Engineering &amp; EDA</td>
+<td>Machine Learning</td>
+<td>21 days</td>
+<td>Dec 25 – Jan 14, 2027</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Advanced ML Algorithms</td>
+<td>Machine Learning</td>
+<td>28 days</td>
+<td>Jan 15 – Feb 11, 2027</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Neural Networks from Scratch</td>
+<td>Deep Learning</td>
+<td>21 days</td>
+<td>Feb 12 – Mar 4, 2027</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>17</td>
+<td>TensorFlow + Keras</td>
+<td>Deep Learning</td>
+<td>35 days</td>
+<td>Mar 5 – Apr 8, 2027</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>18</td>
+<td>PyTorch</td>
+<td>Deep Learning</td>
+<td>28 days</td>
+<td>Apr 9 – May 6, 2027</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Computer Vision (OpenCV + CNN)</td>
+<td>Deep Learning</td>
+<td>35 days</td>
+<td>May 7 – Jun 10, 2027</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>20</td>
+<td>NLP + Transformers + HuggingFace</td>
+<td>Deep Learning</td>
+<td>42 days</td>
+<td>Jun 11 – Jul 22, 2027</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Generative AI + LangChain + APIs</td>
+<td>GenAI</td>
+<td>28 days</td>
+<td>Jul 23 – Aug 19, 2027</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>22</td>
+<td>MLOps + Model Deployment</td>
+<td>MLOps</td>
+<td>21 days</td>
+<td>Aug 20 – Sep 9, 2027</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Capstone Projects + Portfolio</td>
+<td>Final</td>
+<td>30 days</td>
+<td>Sep 10 – Oct 9, 2027</td>
+<td>⏳</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<hr />
+<h1>✅ PHASE 1 — HTML &amp; CSS</h1>
+<p><strong>Status: COMPLETE</strong>
+You've already knocked this out. Foundations are solid.</p>
+<hr />
+<hr />
+<h1>⏳ PHASE 2 — JavaScript Fundamentals</h1>
+<p><strong>Track:</strong> Web Dev
+<strong>Duration:</strong> 28 days
+<strong>Dates:</strong> May 1 – May 28, 2026
+<strong>Daily Time:</strong> ~2 hrs</p>
+<h3>🎯 Goal</h3>
+<p>Understand how websites become interactive. JS is the brain of the web — you'll go from zero to writing logic, manipulating web pages, and handling data.</p>
+<hr />
+<h3>📚 Week 1 (May 1–7): Core Language Basics</h3>
+<ul>
+<li><strong>What is JavaScript?</strong> How browsers run JS, <code>&lt;script&gt;</code> tag, DevTools console</li>
+<li><strong>Variables:</strong> <code>var</code> vs <code>let</code> vs <code>const</code> — differences, scope, hoisting</li>
+<li><strong>Data Types:</strong> Number, String, Boolean, null, undefined, Symbol, BigInt</li>
+<li><strong>Type Coercion:</strong> Why <code>"5" + 5 = "55"</code> but <code>"5" - 5 = 0</code> — JS quirks</li>
+<li><strong>Operators:</strong> Arithmetic, Comparison (<code>==</code> vs <code>===</code>), Logical (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>), Ternary</li>
+<li><strong>Strings:</strong> Methods — <code>.length</code>, <code>.toUpperCase()</code>, <code>.slice()</code>, <code>.split()</code>, <code>.includes()</code>, <code>.trim()</code>, template literals (<code>`Hello ${name}`</code>)</li>
+<li><strong>Numbers:</strong> <code>Math.floor()</code>, <code>Math.ceil()</code>, <code>Math.round()</code>, <code>Math.random()</code>, <code>parseInt()</code>, <code>parseFloat()</code></li>
+<li><strong>Type Conversion:</strong> <code>String()</code>, <code>Number()</code>, <code>Boolean()</code>, <code>typeof</code></li>
+</ul>
+<h3>📚 Week 2 (May 8–14): Control Flow &amp; Functions</h3>
+<ul>
+<li><strong>Conditionals:</strong> <code>if/else if/else</code>, <code>switch/case</code></li>
+<li><strong>Loops:</strong> <code>for</code>, <code>while</code>, <code>do...while</code>, <code>for...of</code>, <code>for...in</code></li>
+<li><strong>Loop control:</strong> <code>break</code>, <code>continue</code></li>
+<li><strong>Functions:</strong></li>
+<li>Function declarations vs expressions</li>
+<li>Parameters vs arguments</li>
+<li>Default parameters</li>
+<li>Return values</li>
+<li>Arrow functions (<code>=&gt;</code>) — syntax &amp; differences</li>
+<li>Callback functions — what they are &amp; why needed</li>
+<li>Higher-order functions (functions that take/return functions)</li>
+<li>Scope: local vs global, closure introduction</li>
+</ul>
+<h3>📚 Week 3 (May 15–21): Arrays &amp; Objects</h3>
+<ul>
+<li><strong>Arrays:</strong></li>
+<li>Creating, accessing, modifying</li>
+<li>Methods: <code>.push()</code>, <code>.pop()</code>, <code>.shift()</code>, <code>.unshift()</code>, <code>.splice()</code>, <code>.slice()</code></li>
+<li>Iteration: <code>.forEach()</code>, <code>.map()</code>, <code>.filter()</code>, <code>.reduce()</code>, <code>.find()</code>, <code>.some()</code>, <code>.every()</code></li>
+<li>Spread operator (<code>...arr</code>), destructuring (<code>const [a, b] = arr</code>)</li>
+<li>Sorting: <code>.sort()</code> with comparator</li>
+<li><strong>Objects:</strong></li>
+<li>Key-value pairs, dot vs bracket notation</li>
+<li>Adding/deleting properties</li>
+<li>Object methods (functions inside objects)</li>
+<li><code>this</code> keyword — what it means inside objects</li>
+<li>Object destructuring (<code>const {name, age} = person</code>)</li>
+<li>Spread with objects (<code>{...obj1, ...obj2}</code>)</li>
+<li><code>Object.keys()</code>, <code>Object.values()</code>, <code>Object.entries()</code></li>
+</ul>
+<h3>📚 Week 4 (May 22–28): DOM Manipulation + Events</h3>
+<ul>
+<li><strong>DOM (Document Object Model):</strong></li>
+<li>What the DOM is — tree structure of HTML</li>
+<li>Selecting elements: <code>getElementById</code>, <code>querySelector</code>, <code>querySelectorAll</code></li>
+<li>Changing content: <code>innerHTML</code>, <code>textContent</code>, <code>innerText</code></li>
+<li>Changing styles: <code>element.style.color</code>, <code>classList.add/remove/toggle</code></li>
+<li>Creating/removing elements: <code>createElement</code>, <code>appendChild</code>, <code>removeChild</code></li>
+<li><strong>Events:</strong></li>
+<li><code>addEventListener()</code> — click, input, keydown, submit, mouseover</li>
+<li>Event object (<code>e.target</code>, <code>e.preventDefault()</code>)</li>
+<li>Event delegation</li>
+<li><strong>Mini Project:</strong> To-Do List App (add, delete, mark complete)</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 3 — Advanced JavaScript</h1>
+<p><strong>Track:</strong> Web Dev
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> May 29 – Jun 18, 2026</p>
+<h3>📚 Week 1 (May 29 – Jun 4): Async JS</h3>
+<ul>
+<li><strong>Synchronous vs Asynchronous</strong> — why async exists, blocking vs non-blocking</li>
+<li><strong>Callbacks:</strong> Callback hell problem</li>
+<li><strong>Promises:</strong></li>
+<li><code>new Promise((resolve, reject) =&gt; {})</code></li>
+<li><code>.then()</code>, <code>.catch()</code>, <code>.finally()</code></li>
+<li>Promise chaining</li>
+<li><code>Promise.all()</code>, <code>Promise.race()</code></li>
+<li><strong>Async/Await:</strong></li>
+<li><code>async</code> functions, <code>await</code> keyword</li>
+<li>Error handling with <code>try/catch</code></li>
+<li>Why it's cleaner than <code>.then()</code> chains</li>
+<li><strong>Fetch API:</strong></li>
+<li>Making HTTP GET/POST requests</li>
+<li>Reading JSON responses</li>
+<li>Error handling in fetch</li>
+</ul>
+<h3>📚 Week 2 (Jun 5–11): ES6+ Modern Features</h3>
+<ul>
+<li><strong>Modules:</strong> <code>import</code>/<code>export</code>, default vs named exports</li>
+<li><strong>Classes &amp; OOP in JS:</strong></li>
+<li><code>class</code>, <code>constructor</code>, methods</li>
+<li>Inheritance with <code>extends</code>, <code>super()</code></li>
+<li>Static methods</li>
+<li>Getters/Setters</li>
+<li><strong>Map &amp; Set:</strong> When to use over arrays/objects</li>
+<li><strong>WeakMap &amp; WeakRef</strong> (concept level)</li>
+<li><strong>Symbol &amp; Iterators</strong> (concept)</li>
+<li><strong>Optional chaining</strong> (<code>?.</code>), Nullish coalescing (<code>??</code>)</li>
+<li><strong>Logical assignment operators</strong> (<code>||=</code>, <code>&amp;&amp;=</code>, <code>??=</code>)</li>
+</ul>
+<h3>📚 Week 3 (Jun 12–18): Error Handling + Web APIs + Project</h3>
+<ul>
+<li><strong>Error Handling:</strong> <code>try/catch/finally</code>, custom Error classes</li>
+<li><strong>Local Storage &amp; Session Storage:</strong> storing data in browser</li>
+<li><strong>JSON:</strong> <code>JSON.stringify()</code>, <code>JSON.parse()</code></li>
+<li><strong>Timers:</strong> <code>setTimeout</code>, <code>setInterval</code>, <code>clearTimeout</code></li>
+<li><strong>Closures (deep dive):</strong> IIFE, memoization basics</li>
+<li><strong>Debouncing &amp; Throttling</strong> (practical concepts)</li>
+<li><strong>Mini Project:</strong> Weather App using a free public API (fetch + async/await + DOM)</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 4 — React.js</h1>
+<p><strong>Track:</strong> Web Dev
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> Jun 19 – Jul 9, 2026</p>
+<h3>📚 Week 1 (Jun 19–25): React Core</h3>
+<ul>
+<li><strong>What is React?</strong> Virtual DOM, component-based architecture, why React</li>
+<li><strong>Setting up:</strong> Vite + React, folder structure</li>
+<li><strong>JSX:</strong> HTML-in-JS syntax, expressions in JSX, JSX rules</li>
+<li><strong>Components:</strong></li>
+<li>Functional components</li>
+<li>Props — passing data down</li>
+<li>Children prop</li>
+<li>PropTypes (basic validation)</li>
+<li><strong>State with <code>useState</code>:</strong></li>
+<li>What state is</li>
+<li>Re-renders explained</li>
+<li>Counter, toggle, form examples</li>
+</ul>
+<h3>📚 Week 2 (Jun 26 – Jul 2): Hooks &amp; Data Flow</h3>
+<ul>
+<li><strong><code>useEffect</code>:</strong> Side effects, dependencies array, cleanup functions</li>
+<li><strong><code>useRef</code>:</strong> DOM access, persisting values without re-render</li>
+<li><strong><code>useContext</code>:</strong> Global state without prop drilling</li>
+<li><strong>Conditional rendering:</strong> <code>&amp;&amp;</code>, ternary in JSX</li>
+<li><strong>Lists &amp; Keys:</strong> Rendering arrays, why keys matter</li>
+<li><strong>Forms:</strong> Controlled components, <code>onChange</code>, <code>onSubmit</code></li>
+<li><strong>Lifting state up:</strong> Sharing state between sibling components</li>
+</ul>
+<h3>📚 Week 3 (Jul 3–9): Routing + Ecosystem + Project</h3>
+<ul>
+<li><strong>React Router v6:</strong> <code>&lt;BrowserRouter&gt;</code>, <code>&lt;Routes&gt;</code>, <code>&lt;Route&gt;</code>, <code>useNavigate</code>, <code>useParams</code></li>
+<li><strong><code>useMemo</code> &amp; <code>useCallback</code>:</strong> Performance optimization basics</li>
+<li><strong>Custom Hooks:</strong> Writing reusable logic</li>
+<li><strong>Fetching data in React:</strong> useEffect + fetch, loading/error states</li>
+<li><strong>Mini Project:</strong> Multi-page Portfolio Site or Movie Search App</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 5 — Node.js + Express + MongoDB</h1>
+<p><strong>Track:</strong> Web Dev (Backend)
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> Jul 10 – Jul 30, 2026</p>
+<h3>📚 Week 1 (Jul 10–16): Node.js</h3>
+<ul>
+<li><strong>What is Node.js?</strong> JS outside the browser, event loop, non-blocking I/O</li>
+<li><strong>npm:</strong> Package manager, <code>package.json</code>, installing packages</li>
+<li><strong>Core Modules:</strong> <code>fs</code> (file system), <code>path</code>, <code>os</code>, <code>events</code>, <code>http</code></li>
+<li><strong>Module system:</strong> <code>require</code>, <code>module.exports</code>, CommonJS vs ES Modules</li>
+<li><strong>Reading/Writing Files:</strong> sync vs async methods</li>
+<li><strong>Creating a basic HTTP server</strong></li>
+</ul>
+<h3>📚 Week 2 (Jul 17–23): Express.js</h3>
+<ul>
+<li><strong>What is Express?</strong> Minimalist web framework for Node</li>
+<li><strong>Routing:</strong> <code>app.get()</code>, <code>app.post()</code>, <code>app.put()</code>, <code>app.delete()</code></li>
+<li><strong>Middleware:</strong></li>
+<li>What middleware is (request pipeline)</li>
+<li><code>express.json()</code>, <code>express.urlencoded()</code></li>
+<li>Custom middleware</li>
+<li><code>cors</code> package</li>
+<li><strong>Route parameters &amp; query strings</strong></li>
+<li><strong>REST API design:</strong> What REST means, endpoints, HTTP methods</li>
+<li><strong>Building a complete CRUD REST API</strong> (no database yet, in-memory)</li>
+</ul>
+<h3>📚 Week 3 (Jul 24–30): MongoDB + Mongoose</h3>
+<ul>
+<li><strong>What is MongoDB?</strong> Document DB, collections, documents, JSON-like structure</li>
+<li><strong>MongoDB Atlas:</strong> Cloud database setup (free tier)</li>
+<li><strong>Mongoose:</strong> ODM (Object Document Mapper) for MongoDB</li>
+<li>Schemas &amp; Models</li>
+<li><code>create()</code>, <code>find()</code>, <code>findById()</code>, <code>updateOne()</code>, <code>deleteOne()</code></li>
+<li>Validation in schemas</li>
+<li><strong>Connecting Express to MongoDB</strong></li>
+<li><strong>Full CRUD API with persistent database</strong></li>
+<li><strong>Mini Project:</strong> REST API for a Blog (posts, authors, CRUD)</li>
+<li><strong>Introduction to <code>.env</code> files:</strong> Environment variables, <code>dotenv</code> package</li>
+</ul>
+<hr />
+<hr />
+<h1>🔄 PHASE 6 — Python Fundamentals <em>(PARALLEL with JS phases)</em></h1>
+<p><strong>Track:</strong> Python
+<strong>Duration:</strong> 35 days
+<strong>Dates:</strong> April 22 – May 26, 2026
+<strong>Note:</strong> You're already here (Harry's course). This runs parallel with your JS learning.</p>
+<h3>📚 Week 1 (Apr 22–28): Python Basics</h3>
+<ul>
+<li><strong>What is Python?</strong> Interpreted language, Python 3, why Python for AI/ML</li>
+<li><strong>Installation:</strong> Python 3.x, pip, VS Code, Jupyter Notebook setup</li>
+<li><strong>Variables &amp; Data Types:</strong></li>
+<li><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>complex</code></li>
+<li>Dynamic typing (no need to declare type)</li>
+<li><code>type()</code>, <code>isinstance()</code></li>
+<li><strong>Input/Output:</strong> <code>print()</code>, <code>input()</code>, f-strings (<code>f"Hello {name}"</code>)</li>
+<li><strong>Operators:</strong> Arithmetic, Comparison, Logical (<code>and</code>, <code>or</code>, <code>not</code>), Identity (<code>is</code>), Membership (<code>in</code>)</li>
+<li><strong>String Operations:</strong></li>
+<li>Indexing &amp; slicing (<code>s[1:5]</code>, <code>s[::-1]</code>)</li>
+<li>Methods: <code>.upper()</code>, <code>.lower()</code>, <code>.strip()</code>, <code>.replace()</code>, <code>.split()</code>, <code>.join()</code>, <code>.find()</code>, <code>.count()</code></li>
+<li>Multiline strings</li>
+</ul>
+<h3>📚 Week 2 (Apr 29 – May 5): Control Flow</h3>
+<ul>
+<li><strong>if / elif / else</strong></li>
+<li><strong>for loops:</strong> Iterating strings, ranges, lists</li>
+<li><strong>while loops:</strong> Condition-based iteration</li>
+<li><strong>range():</strong> <code>range(start, stop, step)</code></li>
+<li><strong>break, continue, pass</strong></li>
+<li><strong>Nested loops</strong></li>
+<li><strong>List Comprehensions:</strong> <code>[x*2 for x in range(10) if x%2==0]</code></li>
+<li><strong>Dict Comprehensions, Set Comprehensions</strong></li>
+</ul>
+<h3>📚 Week 3 (May 6–12): Data Structures</h3>
+<ul>
+<li><strong>Lists:</strong></li>
+<li>Mutable, ordered</li>
+<li>Methods: <code>.append()</code>, <code>.extend()</code>, <code>.insert()</code>, <code>.remove()</code>, <code>.pop()</code>, <code>.sort()</code>, <code>.reverse()</code>, <code>.index()</code></li>
+<li>Slicing, unpacking</li>
+<li><strong>Tuples:</strong></li>
+<li>Immutable lists, when to use</li>
+<li>Named tuples (intro)</li>
+<li><strong>Dictionaries:</strong></li>
+<li>Key-value pairs, unordered</li>
+<li>Methods: <code>.get()</code>, <code>.keys()</code>, <code>.values()</code>, <code>.items()</code>, <code>.update()</code>, <code>.pop()</code></li>
+<li>Nested dicts</li>
+<li><strong>Sets:</strong></li>
+<li>Unique elements, unordered</li>
+<li>Operations: union (<code>|</code>), intersection (<code>&amp;</code>), difference (<code>-</code>)</li>
+<li><strong>When to use which structure</strong></li>
+</ul>
+<h3>📚 Week 4 (May 13–19): Functions</h3>
+<ul>
+<li><strong>Defining functions:</strong> <code>def</code> keyword</li>
+<li><strong>Parameters:</strong> positional, keyword, default, <code>*args</code>, <code>**kwargs</code></li>
+<li><strong>Return values, multiple returns</strong></li>
+<li><strong>Scope:</strong> Local, global, <code>global</code> keyword, LEGB rule</li>
+<li><strong>Lambda functions:</strong> <code>lambda x: x*2</code></li>
+<li><strong>Built-in functions:</strong> <code>len()</code>, <code>sum()</code>, <code>min()</code>, <code>max()</code>, <code>sorted()</code>, <code>enumerate()</code>, <code>zip()</code>, <code>map()</code>, <code>filter()</code>, <code>any()</code>, <code>all()</code></li>
+<li><strong>Recursion:</strong> Factorial, Fibonacci examples</li>
+<li><strong>Docstrings:</strong> How to document functions</li>
+</ul>
+<h3>📚 Week 5 (May 20–26): File Handling + Error Handling</h3>
+<ul>
+<li><strong>File I/O:</strong></li>
+<li>Opening files: <code>open()</code>, modes (<code>r</code>, <code>w</code>, <code>a</code>, <code>rb</code>)</li>
+<li>Reading: <code>read()</code>, <code>readline()</code>, <code>readlines()</code></li>
+<li>Writing: <code>write()</code>, <code>writelines()</code></li>
+<li><code>with</code> statement (context manager — always use this)</li>
+<li>Working with CSV files manually</li>
+<li><strong>Exception Handling:</strong></li>
+<li><code>try / except / else / finally</code></li>
+<li>Common exceptions: <code>ValueError</code>, <code>TypeError</code>, <code>KeyError</code>, <code>IndexError</code>, <code>FileNotFoundError</code></li>
+<li>Custom exceptions: creating your own exception class</li>
+<li>Raising exceptions: <code>raise</code></li>
+<li><strong>Modules &amp; Packages:</strong></li>
+<li><code>import</code>, <code>from ... import</code>, <code>import as</code></li>
+<li>Standard library: <code>math</code>, <code>random</code>, <code>datetime</code>, <code>os</code>, <code>sys</code>, <code>json</code>, <code>re</code></li>
+<li>Installing packages with <code>pip</code></li>
+<li>Understanding <code>__name__ == "__main__"</code></li>
+</ul>
+<hr />
+<h1>⏳ PHASE 7 — Python Advanced + OOP</h1>
+<p><strong>Track:</strong> Python
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> May 27 – Jun 16, 2026</p>
+<h3>📚 Week 1 (May 27 – Jun 2): OOP in Python</h3>
+<ul>
+<li><strong>Classes &amp; Objects:</strong> What OOP is, why it matters</li>
+<li><strong><code>__init__</code> method:</strong> Constructor, <code>self</code></li>
+<li><strong>Instance vs Class variables</strong></li>
+<li><strong>Methods:</strong> instance methods, class methods (<code>@classmethod</code>), static methods (<code>@staticmethod</code>)</li>
+<li><strong>Inheritance:</strong> <code>super()</code>, method overriding</li>
+<li><strong>Multiple Inheritance &amp; MRO</strong></li>
+<li><strong>Encapsulation:</strong> Public, protected (<code>_</code>), private (<code>__</code>) attributes</li>
+<li><strong>Magic/Dunder methods:</strong> <code>__str__</code>, <code>__repr__</code>, <code>__len__</code>, <code>__add__</code>, <code>__eq__</code></li>
+<li><strong><code>@property</code> decorator:</strong> Getters/setters in Pythonic way</li>
+<li><strong>Abstract classes:</strong> <code>abc</code> module</li>
+</ul>
+<h3>📚 Week 2 (Jun 3–9): Advanced Python</h3>
+<ul>
+<li><strong>Iterators &amp; Generators:</strong></li>
+<li><code>__iter__</code>, <code>__next__</code></li>
+<li><code>yield</code> keyword — generator functions</li>
+<li><code>yield from</code></li>
+<li>Memory efficiency: why generators beat lists for large data</li>
+<li><strong>Decorators:</strong></li>
+<li>Functions as first-class objects</li>
+<li>Writing your own decorators</li>
+<li><code>functools.wraps</code></li>
+<li>Stacking decorators</li>
+<li><strong>Context Managers:</strong> <code>__enter__</code>, <code>__exit__</code>, <code>contextlib</code></li>
+<li><strong><code>collections</code> module:</strong> <code>Counter</code>, <code>defaultdict</code>, <code>OrderedDict</code>, <code>deque</code>, <code>namedtuple</code></li>
+<li><strong><code>itertools</code> module:</strong> <code>chain</code>, <code>product</code>, <code>combinations</code>, <code>permutations</code>, <code>groupby</code></li>
+</ul>
+<h3>📚 Week 3 (Jun 10–16): Practical Python for Data</h3>
+<ul>
+<li><strong><code>re</code> module (Regex):</strong> <code>match</code>, <code>search</code>, <code>findall</code>, <code>sub</code>, <code>compile</code> — patterns for cleaning text data</li>
+<li><strong>Working with JSON:</strong> <code>json.load()</code>, <code>json.dump()</code>, nested JSON parsing</li>
+<li><strong>Working with CSV:</strong> <code>csv</code> module, <code>DictReader</code>, <code>DictWriter</code></li>
+<li><strong><code>datetime</code> module:</strong> Dates, times, timedelta, formatting</li>
+<li><strong>Virtual environments:</strong> <code>venv</code>, <code>pip freeze</code>, <code>requirements.txt</code></li>
+<li><strong>Type Hints:</strong> <code>def add(a: int, b: int) -&gt; int:</code> — modern Python style</li>
+<li><strong><code>dataclasses</code> module:</strong> Auto-generated classes for data</li>
+<li><strong>Mini Project:</strong> CSV Data Analyzer (load, process, summarize a dataset using pure Python)</li>
+</ul>
+<hr />
+<hr />
+<h1>⏳ PHASE 8 — NumPy</h1>
+<p><strong>Track:</strong> Data Science
+<strong>Duration:</strong> 14 days
+<strong>Dates:</strong> Jul 31 – Aug 13, 2026</p>
+<h3>🎯 What is NumPy?</h3>
+<p>NumPy (Numerical Python) is the foundational library for all numerical computing in Python. Every ML/DL library (Pandas, Scikit-learn, TensorFlow, PyTorch) is built on top of NumPy arrays. Understanding NumPy = understanding how data is stored and processed in AI.</p>
+<hr />
+<h3>📚 Week 1 (Jul 31 – Aug 6): Arrays &amp; Operations</h3>
+<ul>
+<li><strong><code>ndarray</code>:</strong> The core NumPy array — how it differs from Python lists</li>
+<li>Contiguous memory storage</li>
+<li>Fixed type (dtype)</li>
+<li>Why it's 100x faster than lists</li>
+<li><strong>Creating arrays:</strong></li>
+<li><code>np.array()</code>, <code>np.zeros()</code>, <code>np.ones()</code>, <code>np.full()</code></li>
+<li><code>np.arange()</code>, <code>np.linspace()</code>, <code>np.logspace()</code></li>
+<li><code>np.eye()</code> (identity matrix), <code>np.random.rand()</code>, <code>np.random.randn()</code>, <code>np.random.randint()</code></li>
+<li><strong>Array attributes:</strong> <code>.shape</code>, <code>.ndim</code>, <code>.size</code>, <code>.dtype</code>, <code>.itemsize</code></li>
+<li><strong>Indexing &amp; Slicing:</strong></li>
+<li>1D, 2D, 3D arrays</li>
+<li>Boolean indexing (<code>arr[arr &gt; 5]</code>)</li>
+<li>Fancy indexing (using arrays as indices)</li>
+<li><strong>Reshaping:</strong> <code>.reshape()</code>, <code>.flatten()</code>, <code>.ravel()</code>, <code>.T</code> (transpose)</li>
+<li><strong>Stacking:</strong> <code>np.vstack()</code>, <code>np.hstack()</code>, <code>np.concatenate()</code>, <code>np.stack()</code></li>
+<li><strong>Splitting:</strong> <code>np.split()</code>, <code>np.hsplit()</code>, <code>np.vsplit()</code></li>
+</ul>
+<h3>📚 Week 2 (Aug 7–13): Math, Stats, Linear Algebra</h3>
+<ul>
+<li><strong>Element-wise operations:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>**</code>, <code>%</code> — broadcasting explained</li>
+<li><strong>Broadcasting rules:</strong> How NumPy handles different-shaped arrays</li>
+<li><strong>Universal Functions (ufuncs):</strong> <code>np.sqrt()</code>, <code>np.exp()</code>, <code>np.log()</code>, <code>np.sin()</code>, <code>np.abs()</code></li>
+<li><strong>Aggregate functions:</strong> <code>np.sum()</code>, <code>np.mean()</code>, <code>np.median()</code>, <code>np.std()</code>, <code>np.var()</code>, <code>np.min()</code>, <code>np.max()</code>, <code>np.argmin()</code>, <code>np.argmax()</code></li>
+<li><strong>Axis parameter:</strong> <code>axis=0</code> (column-wise), <code>axis=1</code> (row-wise) — very important concept</li>
+<li><strong>Linear Algebra with <code>np.linalg</code>:</strong></li>
+<li>Matrix multiplication: <code>np.dot()</code>, <code>@</code> operator</li>
+<li>Determinant: <code>np.linalg.det()</code></li>
+<li>Inverse: <code>np.linalg.inv()</code></li>
+<li>Eigenvalues: <code>np.linalg.eig()</code></li>
+<li>SVD: <code>np.linalg.svd()</code> (crucial for ML)</li>
+<li>Solving linear equations: <code>np.linalg.solve()</code></li>
+<li><strong>Sorting:</strong> <code>np.sort()</code>, <code>np.argsort()</code>, <code>np.partition()</code></li>
+<li><strong>Set operations:</strong> <code>np.unique()</code>, <code>np.intersect1d()</code>, <code>np.union1d()</code></li>
+<li><strong><code>np.where()</code>:</strong> Conditional selection</li>
+<li><strong>Saving/Loading:</strong> <code>np.save()</code>, <code>np.load()</code>, <code>np.savetxt()</code>, <code>np.loadtxt()</code></li>
+</ul>
+<hr />
+<h1>⏳ PHASE 9 — Pandas</h1>
+<p><strong>Track:</strong> Data Science
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> Aug 14 – Sep 3, 2026</p>
+<h3>🎯 What is Pandas?</h3>
+<p>Pandas is your spreadsheet on steroids inside Python. It's how you load, clean, transform, and analyze real-world datasets. 90% of data science work starts here.</p>
+<hr />
+<h3>📚 Week 1 (Aug 14–20): Series &amp; DataFrame Basics</h3>
+<ul>
+<li><strong>Series:</strong> 1D labeled array — like a column in a spreadsheet</li>
+<li>Creating from lists, dicts, NumPy arrays</li>
+<li>Index, values, name</li>
+<li>Operations between Series (aligned by index)</li>
+<li><strong>DataFrame:</strong> 2D labeled table — the core object</li>
+<li>Creating from dicts, lists of dicts, CSV, Excel</li>
+<li><code>.head()</code>, <code>.tail()</code>, <code>.info()</code>, <code>.describe()</code>, <code>.shape</code>, <code>.dtypes</code>, <code>.columns</code></li>
+<li><strong>Loading Data:</strong></li>
+<li><code>pd.read_csv()</code> — parameters: <code>sep</code>, <code>header</code>, <code>index_col</code>, <code>usecols</code>, <code>nrows</code>, <code>skiprows</code>, <code>na_values</code></li>
+<li><code>pd.read_excel()</code>, <code>pd.read_json()</code>, <code>pd.read_sql()</code></li>
+<li><strong>Selecting Data:</strong></li>
+<li>Selecting columns: <code>df['col']</code>, <code>df[['col1', 'col2']]</code></li>
+<li><code>.loc[]</code> — label-based selection</li>
+<li><code>.iloc[]</code> — integer position-based selection</li>
+<li>Difference between <code>.loc</code> and <code>.iloc</code> (critical concept)</li>
+<li>Boolean filtering: <code>df[df['age'] &gt; 25]</code></li>
+<li><code>.query()</code> method</li>
+</ul>
+<h3>📚 Week 2 (Aug 21–27): Data Cleaning (Most Important Real-World Skill)</h3>
+<ul>
+<li><strong>Handling Missing Values:</strong></li>
+<li>Detecting: <code>df.isnull()</code>, <code>df.notnull()</code>, <code>df.isnull().sum()</code></li>
+<li>Dropping: <code>df.dropna()</code> — axis, how, thresh parameters</li>
+<li>Filling: <code>df.fillna()</code> — value, method (<code>ffill</code>, <code>bfill</code>), limit</li>
+<li>Interpolation: <code>df.interpolate()</code></li>
+<li><strong>Duplicate Data:</strong></li>
+<li><code>df.duplicated()</code>, <code>df.drop_duplicates()</code></li>
+<li><strong>Data Types:</strong></li>
+<li><code>df.astype()</code> — converting types</li>
+<li>Converting to datetime: <code>pd.to_datetime()</code></li>
+<li>Converting to category type (memory optimization)</li>
+<li><strong>String Operations (<code>.str</code> accessor):</strong></li>
+<li><code>.str.lower()</code>, <code>.str.upper()</code>, <code>.str.strip()</code></li>
+<li><code>.str.contains()</code>, <code>.str.replace()</code>, <code>.str.split()</code></li>
+<li><code>.str.extract()</code> with regex</li>
+<li><strong>Replacing Values:</strong> <code>df.replace()</code>, <code>df['col'].map()</code></li>
+<li><strong>Renaming:</strong> <code>df.rename()</code>, <code>df.columns = [...]</code></li>
+<li><strong>Sorting:</strong> <code>df.sort_values()</code>, <code>df.sort_index()</code></li>
+<li><strong>Resetting Index:</strong> <code>df.reset_index()</code>, <code>df.set_index()</code></li>
+</ul>
+<h3>📚 Week 3 (Aug 28 – Sep 3): Transformations + GroupBy + Merge</h3>
+<ul>
+<li><strong>Applying Functions:</strong></li>
+<li><code>df.apply()</code> — row/column-wise</li>
+<li><code>df.applymap()</code> / <code>df.map()</code> — element-wise</li>
+<li><code>df.transform()</code> — group-wise without collapsing</li>
+<li><strong>GroupBy:</strong></li>
+<li><code>df.groupby('col')</code> — split-apply-combine</li>
+<li><code>.agg()</code> — multiple aggregations at once</li>
+<li><code>.transform()</code> — adding group stats back to original df</li>
+<li><code>pd.Grouper</code> for time-based grouping</li>
+<li><strong>Pivot Tables:</strong> <code>df.pivot_table()</code> — aggregated cross-tabs</li>
+<li><strong>Merging &amp; Joining:</strong></li>
+<li><code>pd.merge()</code> — inner, outer, left, right joins</li>
+<li><code>df.join()</code> — index-based merge</li>
+<li><code>pd.concat()</code> — stacking DataFrames</li>
+<li><strong>Window Functions:</strong></li>
+<li>Rolling: <code>df.rolling(7).mean()</code> — moving averages</li>
+<li>Expanding: <code>df.expanding().sum()</code></li>
+<li>EWM: <code>df.ewm()</code> — exponential weighted functions</li>
+<li><strong><code>pd.cut()</code> &amp; <code>pd.qcut()</code>:</strong> Binning continuous data</li>
+<li><strong>MultiIndex:</strong> Hierarchical indexing, <code>xs()</code>, <code>swaplevel()</code></li>
+<li><strong>Saving Data:</strong> <code>df.to_csv()</code>, <code>df.to_excel()</code>, <code>df.to_json()</code></li>
+<li><strong>Mini Project:</strong> Full EDA on a real dataset (Titanic / Netflix / AirBnB data)</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 10 — Data Visualization</h1>
+<p><strong>Track:</strong> Data Science
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> Sep 4 – Sep 24, 2026</p>
+<h3>🎯 Libraries Covered</h3>
+<ul>
+<li><strong>Matplotlib</strong> — low-level, full control</li>
+<li><strong>Seaborn</strong> — statistical plots, built on Matplotlib</li>
+<li><strong>Plotly</strong> — interactive charts for web</li>
+</ul>
+<hr />
+<h3>📚 Week 1 (Sep 4–10): Matplotlib</h3>
+<ul>
+<li><strong>Architecture:</strong> Figure, Axes, Artist model</li>
+<li><strong>Creating figures:</strong> <code>plt.figure()</code>, <code>plt.subplot()</code>, <code>plt.subplots()</code></li>
+<li><strong>Basic plots:</strong></li>
+<li>Line plot: <code>plt.plot()</code></li>
+<li>Scatter plot: <code>plt.scatter()</code></li>
+<li>Bar chart: <code>plt.bar()</code>, <code>plt.barh()</code></li>
+<li>Histogram: <code>plt.hist()</code></li>
+<li>Pie chart: <code>plt.pie()</code></li>
+<li>Box plot: <code>plt.boxplot()</code></li>
+<li>Error bars: <code>plt.errorbar()</code></li>
+<li><strong>Customization:</strong></li>
+<li>Titles, labels: <code>plt.title()</code>, <code>plt.xlabel()</code>, <code>plt.ylabel()</code></li>
+<li>Legends: <code>plt.legend()</code></li>
+<li>Colors, markers, line styles</li>
+<li>Annotations: <code>plt.annotate()</code>, <code>plt.text()</code></li>
+<li>Grid lines, tick marks</li>
+<li>Figure size, DPI, saving: <code>plt.savefig()</code></li>
+<li><strong>Subplots:</strong> Multiple charts in one figure</li>
+<li><strong>Twin axes:</strong> Two y-axes on same plot</li>
+</ul>
+<h3>📚 Week 2 (Sep 11–17): Seaborn</h3>
+<ul>
+<li><strong>Why Seaborn?</strong> Prettier defaults, statistical focus, works with DataFrames</li>
+<li><strong>Distribution plots:</strong></li>
+<li><code>sns.histplot()</code> — with KDE overlay</li>
+<li><code>sns.kdeplot()</code> — smooth distribution curve</li>
+<li><code>sns.ecdfplot()</code> — cumulative distribution</li>
+<li><code>sns.rugplot()</code> — data ticks on axis</li>
+<li><strong>Categorical plots:</strong></li>
+<li><code>sns.barplot()</code> — with confidence intervals</li>
+<li><code>sns.countplot()</code> — frequency of categories</li>
+<li><code>sns.boxplot()</code> — quartiles, outliers</li>
+<li><code>sns.violinplot()</code> — distribution shape + box</li>
+<li><code>sns.stripplot()</code>, <code>sns.swarmplot()</code> — raw points</li>
+<li><strong>Relational plots:</strong></li>
+<li><code>sns.scatterplot()</code> — with hue, size, style</li>
+<li><code>sns.lineplot()</code> — with confidence band</li>
+<li><code>sns.relplot()</code> — faceted version</li>
+<li><strong>Matrix plots:</strong></li>
+<li><code>sns.heatmap()</code> — correlation matrices (critical for ML)</li>
+<li><code>sns.clustermap()</code> — hierarchical clustering view</li>
+<li><strong>Pair plots:</strong> <code>sns.pairplot()</code> — every variable vs every variable (exploratory gold)</li>
+<li><strong>Themes &amp; Palettes:</strong> <code>sns.set_theme()</code>, <code>sns.set_palette()</code></li>
+<li><strong>FacetGrid:</strong> Multiple subplots by category</li>
+</ul>
+<h3>📚 Week 3 (Sep 18–24): Plotly</h3>
+<ul>
+<li><strong>Why Plotly?</strong> Interactive, zoom-in/out, hover info, web-ready</li>
+<li><strong>Plotly Express (px):</strong> High-level interface</li>
+<li><code>px.line()</code>, <code>px.scatter()</code>, <code>px.bar()</code>, <code>px.histogram()</code></li>
+<li><code>px.box()</code>, <code>px.violin()</code>, <code>px.pie()</code></li>
+<li><code>px.choropleth()</code> — geo maps</li>
+<li><code>px.sunburst()</code>, <code>px.treemap()</code> — hierarchical data</li>
+<li><code>px.scatter_3d()</code> — 3D scatter</li>
+<li><code>px.scatter_matrix()</code> — interactive pairplot</li>
+<li><strong>Plotly Graph Objects (go):</strong> Low-level, full control</li>
+<li><code>go.Figure()</code>, <code>go.Scatter()</code>, <code>go.Bar()</code></li>
+<li>Adding multiple traces</li>
+<li>Layouts, annotations, buttons, sliders</li>
+<li><strong>Dash</strong> (intro only): Building interactive dashboards</li>
+<li><strong>Saving:</strong> HTML, PNG, SVG export</li>
+<li><strong>Mini Project:</strong> Full dashboard for a dataset — distribution, correlations, trends in Plotly</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 11 — SQL + Databases</h1>
+<p><strong>Track:</strong> Data Science
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> Sep 25 – Oct 15, 2026</p>
+<h3>📚 Week 1 (Sep 25 – Oct 1): SQL Fundamentals</h3>
+<ul>
+<li><strong>What is SQL?</strong> Relational databases, tables, rows, columns</li>
+<li><strong>SQLite:</strong> Lightweight DB, works with Python — perfect for learning</li>
+<li><strong>Database design:</strong> Primary key, foreign key, normalization (1NF, 2NF, 3NF)</li>
+<li><strong>DDL (Data Definition Language):</strong></li>
+<li><code>CREATE TABLE</code>, <code>ALTER TABLE</code>, <code>DROP TABLE</code></li>
+<li>Data types: <code>INTEGER</code>, <code>TEXT</code>, <code>REAL</code>, <code>BLOB</code>, <code>NULL</code></li>
+<li>Constraints: <code>NOT NULL</code>, <code>UNIQUE</code>, <code>DEFAULT</code>, <code>CHECK</code></li>
+<li><strong>DML (Data Manipulation Language):</strong></li>
+<li><code>INSERT INTO</code>, <code>UPDATE</code>, <code>DELETE</code></li>
+<li><code>SELECT</code> — the most important command in SQL</li>
+<li><code>WHERE</code> clause — filtering</li>
+<li><code>ORDER BY</code>, <code>LIMIT</code>, <code>OFFSET</code></li>
+<li><code>DISTINCT</code></li>
+</ul>
+<h3>📚 Week 2 (Oct 2–8): Intermediate SQL</h3>
+<ul>
+<li><strong>Aggregate Functions:</strong> <code>COUNT()</code>, <code>SUM()</code>, <code>AVG()</code>, <code>MIN()</code>, <code>MAX()</code></li>
+<li><strong>GROUP BY + HAVING:</strong> Group data, filter groups</li>
+<li><strong>JOINs (critical):</strong></li>
+<li><code>INNER JOIN</code> — matching rows in both tables</li>
+<li><code>LEFT JOIN</code> — all rows from left, matching from right</li>
+<li><code>RIGHT JOIN</code>, <code>FULL OUTER JOIN</code></li>
+<li><code>SELF JOIN</code> — table joined with itself</li>
+<li><code>CROSS JOIN</code></li>
+<li><strong>Subqueries:</strong> Queries inside queries</li>
+<li><strong>CTEs (Common Table Expressions):</strong> <code>WITH ... AS ()</code></li>
+<li><strong>Window Functions:</strong></li>
+<li><code>ROW_NUMBER()</code>, <code>RANK()</code>, <code>DENSE_RANK()</code></li>
+<li><code>LAG()</code>, <code>LEAD()</code> — access previous/next row</li>
+<li><code>SUM() OVER(PARTITION BY ...)</code> — running totals per group</li>
+<li><strong>String functions:</strong> <code>LENGTH()</code>, <code>UPPER()</code>, <code>LOWER()</code>, <code>TRIM()</code>, <code>SUBSTR()</code>, <code>REPLACE()</code></li>
+<li><strong>Date functions:</strong> <code>DATE()</code>, <code>STRFTIME()</code>, <code>JULIANDAY()</code></li>
+</ul>
+<h3>📚 Week 3 (Oct 9–15): SQL + Python Integration</h3>
+<ul>
+<li><strong><code>sqlite3</code> module:</strong> Connecting Python to SQLite</li>
+<li><code>connect()</code>, <code>cursor()</code>, <code>execute()</code>, <code>fetchall()</code>, <code>commit()</code>, <code>close()</code></li>
+<li>Parameterized queries (preventing SQL injection)</li>
+<li><strong>SQLAlchemy (ORM):</strong></li>
+<li>Why ORMs? Abstraction over raw SQL</li>
+<li>Defining models, creating tables</li>
+<li>CRUD with SQLAlchemy</li>
+<li><strong>Pandas + SQL:</strong></li>
+<li><code>pd.read_sql()</code> — run SQL, get DataFrame back</li>
+<li><code>df.to_sql()</code> — push DataFrame to database</li>
+<li><strong>PostgreSQL intro:</strong> How it differs from SQLite, when to use</li>
+<li><strong>Mini Project:</strong> Analyze a dataset stored in SQLite using SQL queries + Python</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 12 — Statistics &amp; Math for ML</h1>
+<p><strong>Track:</strong> ML Foundation
+<strong>Duration:</strong> 28 days
+<strong>Dates:</strong> Oct 16 – Nov 12, 2026</p>
+<h3>🎯 Why This Phase Exists</h3>
+<p>You can't understand WHY machine learning algorithms work without this. These aren't optional extras — they're the actual mathematics that runs inside every ML model. You'll understand ML 10x deeper with this foundation.</p>
+<hr />
+<h3>📚 Week 1 (Oct 16–22): Probability</h3>
+<ul>
+<li><strong>Basic Probability:</strong></li>
+<li>Sample space, events, outcomes</li>
+<li><code>P(A)</code>, <code>P(A ∩ B)</code>, <code>P(A ∪ B)</code></li>
+<li>Complement rule: <code>P(A') = 1 - P(A)</code></li>
+<li><strong>Conditional Probability:</strong> <code>P(A|B) = P(A∩B)/P(B)</code></li>
+<li><strong>Bayes' Theorem:</strong> <code>P(A|B) = P(B|A) * P(A) / P(B)</code> — the foundation of Naive Bayes, Bayesian ML</li>
+<li><strong>Independence:</strong> When <code>P(A|B) = P(A)</code></li>
+<li><strong>Random Variables:</strong> Discrete vs continuous</li>
+<li><strong>Probability Distributions:</strong></li>
+<li>Bernoulli — coin flip (success/failure)</li>
+<li>Binomial — n coin flips</li>
+<li>Poisson — events per interval</li>
+<li>Uniform — all outcomes equal</li>
+<li>Normal (Gaussian) — the bell curve — most important in ML</li>
+<li>Log-normal, Exponential</li>
+<li><strong>Central Limit Theorem:</strong> Why the normal distribution appears everywhere</li>
+<li><strong>Expected Value &amp; Variance:</strong> <code>E[X]</code>, <code>Var(X) = E[X²] - (E[X])²</code></li>
+</ul>
+<h3>📚 Week 2 (Oct 23–29): Statistics</h3>
+<ul>
+<li><strong>Descriptive Statistics:</strong></li>
+<li>Measures of central tendency: mean, median, mode</li>
+<li>Measures of spread: range, variance, std dev, IQR</li>
+<li>Skewness, kurtosis</li>
+<li>Z-score: <code>z = (x - μ) / σ</code></li>
+<li>Percentiles &amp; quantiles</li>
+<li><strong>Inferential Statistics:</strong></li>
+<li>Populations vs samples</li>
+<li>Sampling distributions</li>
+<li>Standard error</li>
+<li><strong>Hypothesis Testing:</strong></li>
+<li>Null hypothesis (H₀) vs alternative (H₁)</li>
+<li>p-value: what it means (not what most people think)</li>
+<li>Significance level α (usually 0.05)</li>
+<li>t-test (1-sample, 2-sample, paired)</li>
+<li>Chi-square test (for categorical data)</li>
+<li>ANOVA (comparing 3+ groups)</li>
+<li>Type I error (false positive), Type II error (false negative)</li>
+<li><strong>Confidence Intervals:</strong> What they actually mean</li>
+<li><strong>Correlation:</strong> Pearson's r, Spearman's ρ — difference &amp; when to use each</li>
+<li><strong>Covariance &amp; Correlation Matrix</strong> — will appear in every ML project</li>
+</ul>
+<h3>📚 Week 3 (Oct 30 – Nov 5): Linear Algebra for ML</h3>
+<ul>
+<li><strong>Vectors:</strong> Geometric meaning, dot product, cross product, magnitude</li>
+<li><strong>Matrices:</strong> Addition, multiplication, rules of matrix multiplication</li>
+<li><strong>Special matrices:</strong> Identity, diagonal, symmetric, orthogonal</li>
+<li><strong>Determinant:</strong> Geometric meaning (volume scaling)</li>
+<li><strong>Inverse matrix:</strong> When it exists, why it matters for linear regression</li>
+<li><strong>Eigenvalues &amp; Eigenvectors:</strong></li>
+<li>What they are geometrically</li>
+<li>Why they matter for PCA (Principal Component Analysis)</li>
+<li><strong>SVD (Singular Value Decomposition):</strong> Conceptual understanding — used in recommendations, NLP</li>
+<li><strong>Vector spaces, basis, span, rank</strong></li>
+</ul>
+<h3>📚 Week 4 (Nov 6–12): Calculus &amp; Optimization for ML</h3>
+<ul>
+<li><strong>Derivatives:</strong> Slope, rate of change — <code>f'(x)</code></li>
+<li><strong>Partial derivatives:</strong> Derivative with respect to one variable while others fixed</li>
+<li><strong>Gradient:</strong> Vector of all partial derivatives — direction of steepest ascent</li>
+<li><strong>Gradient Descent:</strong> The algorithm that trains every neural network</li>
+<li>Learning rate concept</li>
+<li>Local vs global minima</li>
+<li>Batch vs Stochastic vs Mini-batch gradient descent</li>
+<li><strong>Chain Rule:</strong> How backpropagation in neural networks works</li>
+<li><strong>Loss Functions (intro):</strong></li>
+<li>MSE (Mean Squared Error) — regression</li>
+<li>Cross-Entropy — classification</li>
+<li>Why we minimize loss</li>
+<li><strong>NumPy implementation:</strong> Code all of this with NumPy to solidify understanding</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 13 — Machine Learning Fundamentals + Scikit-learn</h1>
+<p><strong>Track:</strong> Machine Learning
+<strong>Duration:</strong> 42 days
+<strong>Dates:</strong> Nov 13 – Dec 24, 2026</p>
+<h3>🎯 What is Scikit-learn?</h3>
+<p>Scikit-learn is the go-to ML library. It gives you clean, consistent interfaces to train any ML model in just a few lines. Every algorithm you learn here is implemented, tested, and production-ready inside sklearn.</p>
+<hr />
+<h3>📚 Week 1 (Nov 13–19): ML Concepts + Setup</h3>
+<ul>
+<li><strong>What is Machine Learning?</strong></li>
+<li>Traditional programming vs ML</li>
+<li>Types: Supervised, Unsupervised, Reinforcement Learning</li>
+<li>Supervised sub-types: Regression (predict numbers), Classification (predict categories)</li>
+<li><strong>The ML Workflow (pipeline concept):</strong></li>
+<li>Problem definition</li>
+<li>Data collection</li>
+<li>EDA</li>
+<li>Data preprocessing</li>
+<li>Model selection</li>
+<li>Training</li>
+<li>Evaluation</li>
+<li>Tuning</li>
+<li>Deployment</li>
+<li><strong>Train/Test/Validation Split:</strong></li>
+<li>Why we split data</li>
+<li>Overfitting vs underfitting — the central problem of ML</li>
+<li>Bias-variance tradeoff</li>
+<li><strong>Scikit-learn API design:</strong></li>
+<li>Consistent <code>.fit()</code>, <code>.predict()</code>, <code>.transform()</code> interface</li>
+<li>Estimators, transformers, pipelines</li>
+<li><code>sklearn.datasets</code> — built-in datasets (Iris, Boston, MNIST, etc.)</li>
+<li><code>train_test_split()</code>, <code>cross_val_score()</code></li>
+</ul>
+<h3>📚 Week 2 (Nov 20–26): Linear Models</h3>
+<ul>
+<li><strong>Linear Regression:</strong></li>
+<li>Equation: <code>y = mx + b</code>, extending to <code>y = w₁x₁ + w₂x₂ + ... + b</code></li>
+<li>Ordinary Least Squares (OLS) — minimizing sum of squared errors</li>
+<li><code>LinearRegression()</code> in sklearn</li>
+<li>Coefficients interpretation</li>
+<li>Evaluation metrics: MSE, RMSE, MAE, R² score</li>
+<li>Assumptions of linear regression (linearity, normality of residuals, homoscedasticity, no multicollinearity)</li>
+<li>Residual plots</li>
+<li><strong>Polynomial Regression:</strong> When data is non-linear — add polynomial features</li>
+<li><strong>Ridge Regression (L2):</strong></li>
+<li>Regularization concept — penalizing large coefficients</li>
+<li>λ (alpha) parameter</li>
+<li><code>Ridge()</code> in sklearn</li>
+<li><strong>Lasso Regression (L1):</strong></li>
+<li>Sparsity — can zero out coefficients (feature selection)</li>
+<li><code>Lasso()</code> in sklearn</li>
+<li><strong>Elastic Net:</strong> Combines L1 + L2</li>
+<li><strong>Logistic Regression:</strong></li>
+<li>Despite the name — it's a classification algorithm</li>
+<li>Sigmoid function: <code>σ(z) = 1/(1+e^{-z})</code></li>
+<li>Output = probability</li>
+<li>Binary classification</li>
+<li>Multinomial/One-vs-Rest for multiclass</li>
+<li>Evaluation: Accuracy, Precision, Recall, F1-score, Confusion Matrix, ROC-AUC</li>
+</ul>
+<h3>📚 Week 3 (Nov 27 – Dec 3): Tree-Based Models</h3>
+<ul>
+<li><strong>Decision Trees:</strong></li>
+<li>How trees split: Information Gain, Gini Impurity, Entropy</li>
+<li>Tree depth, leaf nodes, pruning</li>
+<li><code>DecisionTreeClassifier</code>, <code>DecisionTreeRegressor</code></li>
+<li>Visualizing trees with <code>plot_tree()</code></li>
+<li>Pros: interpretable; Cons: overfits easily</li>
+<li><strong>Random Forest:</strong></li>
+<li>Ensemble learning — combining many trees</li>
+<li>Bagging (Bootstrap Aggregating)</li>
+<li>Feature importance scores</li>
+<li><code>RandomForestClassifier</code>, <code>RandomForestRegressor</code></li>
+<li>OOB (Out-of-Bag) score</li>
+<li><strong>Gradient Boosting:</strong></li>
+<li>Boosting vs bagging</li>
+<li>Building trees sequentially, each correcting previous errors</li>
+<li><code>GradientBoostingClassifier</code>, <code>GradientBoostingRegressor</code></li>
+<li>Learning rate, n_estimators, max_depth</li>
+<li><strong>XGBoost (external library):</strong></li>
+<li>Why XGBoost wins Kaggle competitions</li>
+<li><code>xgb.XGBClassifier</code>, <code>XGBRegressor</code></li>
+<li><code>eval_metric</code>, early stopping</li>
+<li><strong>LightGBM:</strong> Faster than XGBoost for large datasets</li>
+<li><strong>CatBoost:</strong> Handles categorical features automatically</li>
+</ul>
+<h3>📚 Week 4 (Dec 4–10): Other Important Algorithms</h3>
+<ul>
+<li><strong>K-Nearest Neighbors (KNN):</strong></li>
+<li>How it works: majority vote from K closest points</li>
+<li>Distance metrics: Euclidean, Manhattan, Minkowski</li>
+<li>Choosing K: cross-validation</li>
+<li><code>KNeighborsClassifier</code>, <code>KNeighborsRegressor</code></li>
+<li>Curse of dimensionality</li>
+<li><strong>Support Vector Machines (SVM):</strong></li>
+<li>Hyperplane, margin, support vectors</li>
+<li>Hard margin vs soft margin (C parameter)</li>
+<li>Kernel trick: linear, RBF, polynomial — handling non-linear data</li>
+<li><code>SVC</code>, <code>SVR</code>, <code>LinearSVC</code></li>
+<li><strong>Naive Bayes:</strong></li>
+<li>Bayes' theorem applied to classification</li>
+<li>Assumes feature independence</li>
+<li><code>GaussianNB</code>, <code>MultinomialNB</code>, <code>BernoulliNB</code></li>
+<li>Best for text classification</li>
+<li><strong>K-Means Clustering (unsupervised):</strong></li>
+<li>Finding natural groups in data with no labels</li>
+<li>Centroid initialization, Lloyd's algorithm</li>
+<li>Elbow method for choosing K</li>
+<li>Inertia, silhouette score</li>
+<li><code>KMeans()</code> in sklearn</li>
+</ul>
+<h3>📚 Week 5–6 (Dec 11–24): Evaluation + Cross-Validation + Pipelines</h3>
+<ul>
+<li><strong>Cross-Validation:</strong></li>
+<li>K-Fold, Stratified K-Fold, Leave-One-Out</li>
+<li><code>cross_val_score()</code>, <code>cross_validate()</code></li>
+<li>When to use each</li>
+<li><strong>Hyperparameter Tuning:</strong></li>
+<li><code>GridSearchCV</code> — exhaustive search</li>
+<li><code>RandomizedSearchCV</code> — faster, random sampling</li>
+<li><code>BayesSearchCV</code> (optuna, scikit-optimize)</li>
+<li><strong>Evaluation Metrics deep-dive:</strong></li>
+<li>Classification: Confusion matrix, Accuracy, Precision, Recall, F1, ROC curve, AUC, PR curve</li>
+<li>Regression: MAE, MSE, RMSE, R², Adjusted R², MAPE</li>
+<li>Clustering: Silhouette, Davies-Bouldin, Calinski-Harabasz</li>
+<li><strong>Sklearn Pipelines:</strong></li>
+<li><code>Pipeline()</code> — chaining preprocessing + model</li>
+<li><code>ColumnTransformer()</code> — different transforms for different columns</li>
+<li>Why pipelines prevent data leakage</li>
+<li><code>make_pipeline()</code> shortcut</li>
+<li><strong>Mini Project:</strong> End-to-end ML project — House Price Prediction (Regression) + Customer Churn (Classification)</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 14 — Feature Engineering &amp; Exploratory Data Analysis (EDA)</h1>
+<p><strong>Track:</strong> Machine Learning
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> Dec 25 – Jan 14, 2027</p>
+<h3>📚 Week 1 (Dec 25–31): EDA Deep Dive</h3>
+<ul>
+<li><strong>Systematic EDA process:</strong></li>
+<li>Dataset overview (shape, dtypes, memory)</li>
+<li>Missing value analysis — patterns, not just counts</li>
+<li>Distribution analysis per feature</li>
+<li>Outlier detection: IQR method, Z-score, Isolation Forest</li>
+<li>Correlation analysis — heatmap, pairplot</li>
+<li>Class imbalance analysis</li>
+<li><strong>Pandas Profiling / ydata-profiling:</strong> Auto EDA reports</li>
+<li><strong>Sweetviz:</strong> Comparison EDA</li>
+</ul>
+<h3>📚 Week 2 (Jan 1–7): Feature Engineering</h3>
+<ul>
+<li><strong>What is feature engineering?</strong> The skill that separates good ML practitioners from great ones</li>
+<li><strong>Encoding Categorical Variables:</strong></li>
+<li>Label Encoding — when to use (ordinal)</li>
+<li>One-Hot Encoding — <code>pd.get_dummies()</code>, <code>OneHotEncoder</code></li>
+<li>Target Encoding (mean encoding)</li>
+<li>Binary Encoding, Frequency Encoding</li>
+<li>Ordinal Encoding with custom order</li>
+<li><strong>Handling Numerical Features:</strong></li>
+<li>Scaling: <code>StandardScaler</code> (z-score), <code>MinMaxScaler</code> (0-1), <code>RobustScaler</code> (IQR-based)</li>
+<li>Log transforms for skewed features</li>
+<li>Box-Cox transform, Yeo-Johnson transform</li>
+<li>Binning / Discretization: <code>pd.cut()</code>, <code>KBinsDiscretizer</code></li>
+<li><strong>Feature Creation:</strong></li>
+<li>Mathematical combinations (ratio, product of features)</li>
+<li>Date/time feature extraction (day of week, month, hour, is_weekend)</li>
+<li>Text features: word count, char count, sentiment score</li>
+<li>Interaction features</li>
+</ul>
+<h3>📚 Week 3 (Jan 8–14): Feature Selection + Imbalanced Data</h3>
+<ul>
+<li><strong>Feature Selection Methods:</strong></li>
+<li>Filter methods: Variance threshold, Correlation, Chi-square, ANOVA F-test</li>
+<li>Wrapper methods: RFE (Recursive Feature Elimination), RFECV</li>
+<li>Embedded methods: Lasso (L1), Feature importances from trees</li>
+<li><code>SelectKBest</code>, <code>SelectFromModel</code> in sklearn</li>
+<li><strong>Dimensionality Reduction:</strong></li>
+<li>PCA (Principal Component Analysis) — maximum variance directions</li>
+<li>t-SNE — visualization of high-dimensional data in 2D/3D</li>
+<li>UMAP — faster than t-SNE, better structure preservation</li>
+<li><strong>Imbalanced Datasets:</strong></li>
+<li>Why imbalance is a problem</li>
+<li>Oversampling: SMOTE (<code>imbalanced-learn</code>), ADASYN</li>
+<li>Undersampling: RandomUnderSampler</li>
+<li>Class weights in models (<code>class_weight='balanced'</code>)</li>
+<li>Appropriate metrics: F1, PR-AUC instead of accuracy</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 15 — Advanced ML Algorithms + Model Interpretation</h1>
+<p><strong>Track:</strong> Machine Learning
+<strong>Duration:</strong> 28 days
+<strong>Dates:</strong> Jan 15 – Feb 11, 2027</p>
+<h3>📚 Week 1 (Jan 15–21): Ensemble Methods Deep Dive</h3>
+<ul>
+<li><strong>Stacking:</strong> Meta-learner trained on base model predictions</li>
+<li><strong>Voting classifiers:</strong> Hard voting, soft voting</li>
+<li><strong>Blending:</strong> Weighted combination of models</li>
+<li><strong>AdaBoost:</strong> How it differs from gradient boosting</li>
+<li><strong>Extra Trees:</strong> More randomness than Random Forest</li>
+</ul>
+<h3>📚 Week 2 (Jan 22–28): Unsupervised Learning</h3>
+<ul>
+<li><strong>DBSCAN:</strong> Density-based clustering — handles arbitrary shapes, finds outliers</li>
+<li><strong>Hierarchical Clustering:</strong> Dendrogram, agglomerative, divisive</li>
+<li><strong>Gaussian Mixture Models (GMM):</strong> Probabilistic clustering</li>
+<li><strong>Anomaly Detection:</strong> <code>IsolationForest</code>, <code>LocalOutlierFactor</code>, <code>OneClassSVM</code></li>
+<li><strong>Association Rules:</strong> Apriori algorithm — market basket analysis</li>
+<li><strong>Dimensionality reduction revisited:</strong> LDA (Linear Discriminant Analysis)</li>
+</ul>
+<h3>📚 Week 3-4 (Jan 29 – Feb 11): Model Interpretation + MLflow</h3>
+<ul>
+<li><strong>SHAP (SHapley Additive exPlanations):</strong></li>
+<li><code>shap.TreeExplainer</code>, <code>shap.LinearExplainer</code></li>
+<li>Summary plots, waterfall plots, force plots</li>
+<li>Global vs local explanations</li>
+<li><strong>LIME:</strong> Local Interpretable Model-agnostic Explanations</li>
+<li><strong>Partial Dependence Plots (PDP):</strong> How one feature affects prediction</li>
+<li><strong>MLflow (intro):</strong></li>
+<li>Experiment tracking — logging params, metrics, artifacts</li>
+<li>Model registry</li>
+<li>Why MLflow matters for production</li>
+<li><strong>Mini Project:</strong> Kaggle-style competition problem (Titanic, House Prices, or Credit Fraud) with full pipeline</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 16 — Neural Networks from Scratch</h1>
+<p><strong>Track:</strong> Deep Learning
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> Feb 12 – Mar 4, 2027</p>
+<h3>🎯 Why Build from Scratch?</h3>
+<p>Before using TensorFlow/PyTorch, you must understand what's actually happening inside. This phase = building a neural network using only NumPy. This is the single most important phase for deep understanding.</p>
+<hr />
+<h3>📚 Week 1 (Feb 12–18): Neuron → Layer → Network</h3>
+<ul>
+<li><strong>Biological inspiration:</strong> How neurons work (brief)</li>
+<li><strong>Perceptron:</strong> Single neuron — weights, bias, activation</li>
+<li><strong>Activation Functions:</strong></li>
+<li>Sigmoid: <code>σ(x) = 1/(1+e^{-x})</code> — for output layer (binary)</li>
+<li>Tanh: <code>(e^x - e^{-x})/(e^x + e^{-x})</code> — better than sigmoid for hidden</li>
+<li>ReLU: <code>max(0, x)</code> — most used in hidden layers, why it works</li>
+<li>Leaky ReLU, ELU, SELU — solving dying ReLU problem</li>
+<li>Softmax: <code>e^{xᵢ}/Σe^{xⱼ}</code> — for multiclass output</li>
+<li><strong>Forward Pass:</strong> How data flows through network</li>
+<li>Matrix multiplication of inputs × weights + bias</li>
+<li>Applying activation function</li>
+<li><strong>Loss Functions:</strong></li>
+<li>MSE for regression</li>
+<li>Binary Cross-Entropy: <code>-[y·log(ŷ) + (1-y)·log(1-ŷ)]</code></li>
+<li>Categorical Cross-Entropy for multiclass</li>
+</ul>
+<h3>📚 Week 2 (Feb 19–25): Backpropagation</h3>
+<ul>
+<li><strong>What is backpropagation?</strong> The chain rule applied to compute gradients</li>
+<li><strong>Computing gradients layer by layer</strong> — worked example step by step</li>
+<li><strong>Updating weights:</strong> <code>w = w - α * ∂L/∂w</code></li>
+<li><strong>Learning rate:</strong> Too high → diverge; too low → slow</li>
+<li><strong>Implementing gradient descent in NumPy:</strong> Full forward + backward pass</li>
+<li><strong>Batch vs Stochastic vs Mini-batch:</strong> Tradeoffs in practice</li>
+</ul>
+<h3>📚 Week 3 (Feb 26 – Mar 4): Full NN in NumPy + Optimization</h3>
+<ul>
+<li><strong>Building a full 3-layer network from scratch in NumPy</strong></li>
+<li>Initialize weights (Xavier/He initialization — why it matters)</li>
+<li>Forward pass</li>
+<li>Loss computation</li>
+<li>Backward pass (backprop)</li>
+<li>Weight update</li>
+<li>Training loop</li>
+<li><strong>Vanishing gradient problem:</strong> Why deep networks were hard to train before ReLU</li>
+<li><strong>Optimization algorithms:</strong></li>
+<li>Momentum — uses past gradients</li>
+<li>RMSprop — adapts learning rate per parameter</li>
+<li>Adam — combines momentum + RMSprop (default choice)</li>
+<li><strong>Regularization:</strong></li>
+<li>L1/L2 weight regularization</li>
+<li>Dropout — randomly zeroing neurons during training</li>
+<li>Batch Normalization — normalizing layer inputs (explained)</li>
+<li><strong>Train the from-scratch network on MNIST digits</strong></li>
+</ul>
+<hr />
+<h1>⏳ PHASE 17 — TensorFlow + Keras</h1>
+<p><strong>Track:</strong> Deep Learning
+<strong>Duration:</strong> 35 days
+<strong>Dates:</strong> Mar 5 – Apr 8, 2027</p>
+<h3>🎯 What is TensorFlow/Keras?</h3>
+<p>TensorFlow is Google's deep learning framework. Keras is the high-level API on top of it — clean, intuitive, fast to prototype. You'll build everything from simple ANNs to advanced models here.</p>
+<hr />
+<h3>📚 Week 1 (Mar 5–11): TF Fundamentals + Keras Basics</h3>
+<ul>
+<li><strong>TensorFlow tensors:</strong></li>
+<li><code>tf.constant()</code>, <code>tf.Variable()</code></li>
+<li>Tensor operations, shapes, dtypes</li>
+<li>Converting between NumPy and TF tensors</li>
+<li><code>@tf.function</code> decorator — compiles to graph for speed</li>
+<li><strong>Keras Sequential API:</strong></li>
+<li><code>model = Sequential([...])</code></li>
+<li>Layers: <code>Dense</code>, <code>Flatten</code>, <code>Dropout</code>, <code>BatchNormalization</code></li>
+<li><code>.compile()</code>: optimizer, loss, metrics</li>
+<li><code>.fit()</code>: epochs, batch_size, validation_split</li>
+<li><code>.evaluate()</code>, <code>.predict()</code></li>
+<li><strong>Callbacks:</strong></li>
+<li><code>ModelCheckpoint</code> — save best model</li>
+<li><code>EarlyStopping</code> — stop when no improvement</li>
+<li><code>ReduceLROnPlateau</code> — decrease lr on plateau</li>
+<li><code>TensorBoard</code> — visualize training</li>
+</ul>
+<h3>📚 Week 2 (Mar 12–18): Keras Functional API + Custom Layers</h3>
+<ul>
+<li><strong>Functional API:</strong> Flexible, multi-input/output models
+  <code>python
+  inputs = Input(shape=(784,))
+  x = Dense(128, activation='relu')(inputs)
+  outputs = Dense(10, activation='softmax')(x)
+  model = Model(inputs, outputs)</code></li>
+<li><strong>Multi-input models:</strong> Two separate inputs merged</li>
+<li><strong>Multi-output models:</strong> Predicting multiple things at once</li>
+<li><strong>Custom layers:</strong> Subclassing <code>tf.keras.layers.Layer</code></li>
+<li><strong>Custom training loops:</strong> <code>GradientTape</code> — manual backprop control</li>
+<li><strong>Mixed precision:</strong> <code>float16</code> for faster training on GPU</li>
+<li><strong>Data pipelines:</strong></li>
+<li><code>tf.data.Dataset</code>: <code>.map()</code>, <code>.batch()</code>, <code>.shuffle()</code>, <code>.prefetch()</code></li>
+<li><code>ImageDataGenerator</code> for image augmentation</li>
+<li>Loading images efficiently</li>
+</ul>
+<h3>📚 Week 3 (Mar 19–25): Regularization + Optimizers + Tuning</h3>
+<ul>
+<li><strong>Dropout:</strong> How it prevents overfitting</li>
+<li><strong>Batch Normalization:</strong> Stabilizes training, allows higher learning rates</li>
+<li><strong>Weight regularization in Keras:</strong> <code>kernel_regularizer=regularizers.l2(0.01)</code></li>
+<li><strong>Optimizers deep dive:</strong> <code>Adam</code>, <code>SGD</code> with momentum, <code>AdaGrad</code>, <code>Nadam</code></li>
+<li><strong>Learning rate schedules:</strong></li>
+<li><code>ExponentialDecay</code>, <code>CosineDecay</code></li>
+<li>Warmup + decay schedules</li>
+<li><strong>KerasTuner:</strong> Automated hyperparameter search</li>
+<li><strong>Saving &amp; loading models:</strong> <code>.save()</code>, <code>load_model()</code>, SavedModel format, <code>h5</code> format</li>
+</ul>
+<h3>📚 Week 4-5 (Mar 26 – Apr 8): Projects</h3>
+<ul>
+<li><strong>Tabular data classification (full pipeline)</strong></li>
+<li><strong>Multi-class image classification on CIFAR-10</strong></li>
+<li><strong>Regression: predicting house prices with DNN</strong></li>
+<li><strong>Model export &amp; serving intro (TensorFlow Serving)</strong></li>
+</ul>
+<hr />
+<h1>⏳ PHASE 18 — PyTorch</h1>
+<p><strong>Track:</strong> Deep Learning
+<strong>Duration:</strong> 28 days
+<strong>Dates:</strong> Apr 9 – May 6, 2027</p>
+<h3>🎯 TF vs PyTorch</h3>
+<p>TensorFlow = production, deployment, mobile (TFLite), Google ecosystem.
+PyTorch = research, flexibility, dynamic computation graph, most used in academic papers.
+Both are essential. Knowing both makes you truly dangerous.</p>
+<hr />
+<h3>📚 Week 1 (Apr 9–15): PyTorch Fundamentals</h3>
+<ul>
+<li><strong>Tensors:</strong></li>
+<li><code>torch.tensor()</code>, <code>torch.zeros()</code>, <code>torch.ones()</code>, <code>torch.rand()</code></li>
+<li>Tensor operations — almost same as NumPy</li>
+<li><code>.shape</code>, <code>.dtype</code>, <code>.device</code></li>
+<li>Moving to GPU: <code>.to('cuda')</code>, <code>.cuda()</code>, <code>.cpu()</code></li>
+<li>Difference from NumPy: gradient tracking</li>
+<li><strong>Autograd:</strong></li>
+<li><code>requires_grad=True</code> — track operations for backprop</li>
+<li><code>.backward()</code> — compute gradients</li>
+<li><code>.grad</code> — access gradient</li>
+<li><code>torch.no_grad()</code> — disable tracking (inference time)</li>
+<li><code>detach()</code> — get tensor without gradient</li>
+</ul>
+<h3>📚 Week 2 (Apr 16–22): Building Networks</h3>
+<ul>
+<li><strong><code>torch.nn</code> module:</strong></li>
+<li><code>nn.Module</code> — base class for all models</li>
+<li><code>nn.Linear</code>, <code>nn.ReLU</code>, <code>nn.Dropout</code>, <code>nn.BatchNorm1d</code></li>
+<li><code>nn.Sequential</code> — quick model building</li>
+<li><code>forward()</code> method — custom forward pass</li>
+<li><strong>Loss functions in PyTorch:</strong></li>
+<li><code>nn.MSELoss</code>, <code>nn.BCELoss</code>, <code>nn.CrossEntropyLoss</code></li>
+<li>Reduction modes: <code>mean</code>, <code>sum</code>, <code>none</code></li>
+<li><strong>Optimizers:</strong> <code>optim.Adam</code>, <code>optim.SGD</code>, <code>optim.RMSprop</code></li>
+<li><code>optimizer.zero_grad()</code>, <code>optimizer.step()</code></li>
+<li><strong>Training loop in PyTorch (manual):</strong>
+  <code>python
+  for epoch in range(epochs):
+      model.train()
+      for X, y in train_loader:
+          pred = model(X)
+          loss = loss_fn(pred, y)
+          optimizer.zero_grad()
+          loss.backward()
+          optimizer.step()</code></li>
+</ul>
+<h3>📚 Week 3 (Apr 23–29): Data Loading + Advanced</h3>
+<ul>
+<li><strong><code>torch.utils.data</code>:</strong></li>
+<li><code>Dataset</code> class: <code>__len__</code>, <code>__getitem__</code></li>
+<li><code>DataLoader</code>: batching, shuffling, multi-worker loading</li>
+<li><code>TensorDataset</code> for quick datasets</li>
+<li><strong><code>torchvision</code>:</strong> Pre-built datasets (MNIST, CIFAR, ImageNet), transforms</li>
+<li><code>transforms.Compose([transforms.ToTensor(), transforms.Normalize(...)])</code></li>
+<li><strong>Learning rate schedulers:</strong> <code>StepLR</code>, <code>CosineAnnealingLR</code></li>
+<li><strong>Gradient clipping:</strong> Preventing exploding gradients</li>
+<li><strong>Saving/loading:</strong> <code>torch.save()</code>, <code>torch.load()</code>, <code>state_dict()</code></li>
+</ul>
+<h3>📚 Week 4 (Apr 30 – May 6): Projects</h3>
+<ul>
+<li><strong>MNIST classification with PyTorch</strong></li>
+<li><strong>Transfer learning with <code>torchvision.models</code></strong></li>
+<li><strong>TF vs PyTorch comparison project</strong></li>
+</ul>
+<hr />
+<h1>⏳ PHASE 19 — Computer Vision (OpenCV + CNN)</h1>
+<p><strong>Track:</strong> Deep Learning
+<strong>Duration:</strong> 35 days
+<strong>Dates:</strong> May 7 – Jun 10, 2027</p>
+<h3>📚 Week 1 (May 7–13): OpenCV Fundamentals</h3>
+<ul>
+<li><strong>What is OpenCV?</strong> Open Computer Vision library — image processing</li>
+<li><strong>Reading/Writing/Displaying Images:</strong></li>
+<li><code>cv2.imread()</code>, <code>cv2.imshow()</code>, <code>cv2.imwrite()</code></li>
+<li>Color spaces: BGR (OpenCV default), RGB, HSV, Grayscale</li>
+<li><code>cv2.cvtColor()</code></li>
+<li><strong>Image properties:</strong> <code>.shape</code>, <code>.dtype</code>, pixel values</li>
+<li><strong>Basic operations:</strong></li>
+<li>Cropping, resizing: <code>cv2.resize()</code></li>
+<li>Flipping: <code>cv2.flip()</code></li>
+<li>Rotating: <code>cv2.rotate()</code>, <code>cv2.getRotationMatrix2D()</code></li>
+<li>Drawing: <code>cv2.rectangle()</code>, <code>cv2.circle()</code>, <code>cv2.line()</code>, <code>cv2.putText()</code></li>
+<li><strong>Blurring &amp; Smoothing:</strong></li>
+<li>Gaussian blur: <code>cv2.GaussianBlur()</code></li>
+<li>Median blur, bilateral filter</li>
+<li><strong>Edge Detection:</strong></li>
+<li>Canny edge detector: <code>cv2.Canny()</code></li>
+<li>Sobel, Laplacian</li>
+<li><strong>Thresholding:</strong> Simple, adaptive, Otsu's method</li>
+<li><strong>Morphological operations:</strong> Erosion, Dilation, Opening, Closing</li>
+<li><strong>Contour Detection:</strong> <code>cv2.findContours()</code>, <code>cv2.drawContours()</code></li>
+<li><strong>Video Processing:</strong> Reading from webcam, processing frame-by-frame</li>
+</ul>
+<h3>📚 Week 2 (May 14–20): CNN Theory</h3>
+<ul>
+<li><strong>Why CNNs for images?</strong> Fully connected nets ignore spatial structure</li>
+<li><strong>Convolutional Layer:</strong></li>
+<li>Filters/kernels — what they detect</li>
+<li>Stride, padding</li>
+<li>Feature maps — output of convolution</li>
+<li>Parameter sharing — why CNNs are efficient</li>
+<li><strong>Pooling Layer:</strong> MaxPooling, AveragePooling — spatial downsampling</li>
+<li><strong>CNN Architecture stack:</strong> Conv → ReLU → Pool → ... → Flatten → Dense</li>
+<li><strong>Receptive field:</strong> How deep CNNs see large image regions</li>
+<li><strong>Classic architectures (understand, not implement from scratch):</strong></li>
+<li>LeNet-5 (1998)</li>
+<li>AlexNet (2012) — won ImageNet, started deep learning revolution</li>
+<li>VGG16/VGG19 — deep but simple, good for learning</li>
+<li>Inception/GoogLeNet — parallel filter paths</li>
+<li>ResNet — residual connections solving vanishing gradients</li>
+<li>EfficientNet — scalable architecture</li>
+</ul>
+<h3>📚 Week 3 (May 21–27): CNN Implementation + Transfer Learning</h3>
+<ul>
+<li><strong>Building CNN in Keras:</strong></li>
+<li><code>Conv2D</code>, <code>MaxPooling2D</code>, <code>Flatten</code>, <code>Dense</code></li>
+<li>Image classification on CIFAR-10</li>
+<li><strong>Data Augmentation:</strong></li>
+<li><code>ImageDataGenerator</code> (Keras) / <code>torchvision.transforms</code></li>
+<li>Random flips, rotations, zoom, brightness, horizontal flip</li>
+<li>Why augmentation helps generalization</li>
+<li><strong>Transfer Learning:</strong></li>
+<li>Using pretrained weights (ImageNet)</li>
+<li><code>VGG16</code>, <code>ResNet50</code>, <code>EfficientNetB0</code> as base models</li>
+<li>Freezing layers, fine-tuning</li>
+<li>When to freeze vs unfreeze layers</li>
+<li><strong><code>keras.applications</code>:</strong> Loading pretrained models in one line</li>
+</ul>
+<h3>📚 Week 4-5 (May 28 – Jun 10): Object Detection + Projects</h3>
+<ul>
+<li><strong>Object Detection concepts:</strong></li>
+<li>Classification vs Detection vs Segmentation</li>
+<li>Bounding boxes, IoU (Intersection over Union)</li>
+<li>YOLO (You Only Look Once) — intro + using pretrained YOLO</li>
+<li><code>Ultralytics</code> library for YOLO v8</li>
+<li><strong>Face Detection:</strong> Haar cascades in OpenCV, MTCNN</li>
+<li><strong>Mini Project:</strong> Real-time object detection using webcam + YOLO</li>
+<li><strong>Mini Project:</strong> Custom image classifier (your own classes, fine-tuned model)</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 20 — NLP + Transformers + HuggingFace</h1>
+<p><strong>Track:</strong> Deep Learning
+<strong>Duration:</strong> 42 days
+<strong>Dates:</strong> Jun 11 – Jul 22, 2027</p>
+<h3>🎯 Why This Phase is Huge</h3>
+<p>NLP is the core of ChatGPT, Gemini, Claude. Understanding transformers = understanding the architecture that powers all modern AI. This phase is longer because it's more complex and more rewarding.</p>
+<hr />
+<h3>📚 Week 1 (Jun 11–17): Text Preprocessing</h3>
+<ul>
+<li><strong>What is NLP?</strong> Teaching machines to understand human language</li>
+<li><strong>Text cleaning:</strong></li>
+<li>Lowercasing, removing punctuation, numbers, special chars</li>
+<li>Removing HTML tags (<code>BeautifulSoup</code>)</li>
+<li>Expanding contractions (can't → cannot)</li>
+<li><strong>Tokenization:</strong> Splitting text into words/subwords/chars</li>
+<li><strong>Stop words:</strong> Removing low-information words ("the", "is", "a")</li>
+<li><strong>Stemming:</strong> Reducing to root form (<code>running → run</code>) — <code>PorterStemmer</code>, <code>LancasterStemmer</code></li>
+<li><strong>Lemmatization:</strong> Dictionary-based root form (<code>better → good</code>) — <code>WordNetLemmatizer</code></li>
+<li><strong>NLTK library:</strong></li>
+<li><code>word_tokenize</code>, <code>sent_tokenize</code></li>
+<li>POS tagging (part of speech)</li>
+<li>Named Entity Recognition (NER)</li>
+<li><code>FreqDist</code> — word frequency distribution</li>
+<li><strong>spaCy library:</strong></li>
+<li>Faster than NLTK for production</li>
+<li>Pipelines: tokenizer, tagger, parser, NER</li>
+<li><code>.pos_</code>, <code>.ent_type_</code>, <code>.dep_</code></li>
+<li>Sentence segmentation, noun chunks</li>
+</ul>
+<h3>📚 Week 2 (Jun 18–24): Text Representation</h3>
+<ul>
+<li><strong>Bag of Words (BoW):</strong></li>
+<li><code>CountVectorizer</code> — word frequency matrix</li>
+<li>Sparse matrices</li>
+<li><strong>TF-IDF:</strong></li>
+<li>Term Frequency × Inverse Document Frequency</li>
+<li><code>TfidfVectorizer</code> in sklearn</li>
+<li>Why it beats raw counts</li>
+<li><strong>N-grams:</strong> Bigrams, trigrams — capturing phrases</li>
+<li><strong>Word Embeddings:</strong></li>
+<li>Why BoW fails (no semantics, no order)</li>
+<li>Word2Vec:<ul>
+<li>CBOW (Continuous Bag of Words)</li>
+<li>Skip-gram</li>
+<li><code>gensim</code> library — training &amp; loading Word2Vec</li>
+<li>Cosine similarity between word vectors</li>
+<li>Famous analogies: king - man + woman = queen</li>
+</ul>
+</li>
+<li>GloVe: Global Vectors for Word Representation</li>
+<li>FastText: Subword embeddings (handles misspellings, rare words)</li>
+<li><strong>Sentence embeddings:</strong> Averaging word vectors, sentence transformers</li>
+</ul>
+<h3>📚 Week 3 (Jun 25 – Jul 1): RNNs + LSTMs</h3>
+<ul>
+<li><strong>Sequence data problem:</strong> Why feedforward nets can't handle sequences</li>
+<li><strong>RNN (Recurrent Neural Network):</strong></li>
+<li>Hidden state, unrolling through time</li>
+<li>Vanishing gradient in RNNs</li>
+<li><code>SimpleRNN</code> in Keras</li>
+<li><strong>LSTM (Long Short-Term Memory):</strong></li>
+<li>Cell state, forget gate, input gate, output gate</li>
+<li>How LSTMs remember long-term dependencies</li>
+<li><code>LSTM</code> layer in Keras, bidirectional LSTMs</li>
+<li><strong>GRU (Gated Recurrent Unit):</strong> Simpler than LSTM, often similar performance</li>
+<li><strong>Applications:</strong> Sentiment analysis, text generation, seq2seq</li>
+</ul>
+<h3>📚 Week 4 (Jul 2–8): Attention + Transformers</h3>
+<ul>
+<li><strong>Attention Mechanism:</strong></li>
+<li>Problem with seq2seq: bottleneck in context vector</li>
+<li>Attention: dynamic focus on different input parts</li>
+<li>Bahdanau attention</li>
+<li><strong>Self-Attention:</strong> Each word attends to all other words</li>
+<li><strong>Transformers (the architecture):</strong></li>
+<li>"Attention Is All You Need" paper (2017) — the revolution</li>
+<li>Encoder-Decoder architecture</li>
+<li>Multi-head attention: running attention multiple times in parallel</li>
+<li>Positional encoding: giving transformers position information</li>
+<li>Feed-forward sublayer</li>
+<li>Layer normalization, residual connections</li>
+<li><strong>BERT:</strong></li>
+<li>Bidirectional Encoder Representations from Transformers</li>
+<li>Pre-training (Masked LM + Next Sentence Prediction)</li>
+<li>Fine-tuning for classification, NER, QA</li>
+</ul>
+<h3>📚 Week 5–6 (Jul 9–22): HuggingFace Transformers</h3>
+<ul>
+<li><strong>HuggingFace <code>transformers</code> library:</strong></li>
+<li><code>pipeline()</code> — one-line inference for any task</li>
+<li>Available tasks: <code>text-classification</code>, <code>token-classification</code>, <code>question-answering</code>, <code>summarization</code>, <code>translation</code>, <code>fill-mask</code>, <code>text-generation</code></li>
+<li><strong>Model Hub:</strong> 500,000+ models available</li>
+<li><strong>Tokenizers:</strong> <code>AutoTokenizer</code> — subword tokenization (BPE, WordPiece, SentencePiece)</li>
+<li><strong><code>AutoModel</code>, <code>AutoModelForSequenceClassification</code></strong></li>
+<li><strong>Fine-tuning a BERT model:</strong></li>
+<li>Loading pretrained model</li>
+<li>Adding classification head</li>
+<li>Training with <code>Trainer</code> API</li>
+<li><code>TrainingArguments</code></li>
+<li><strong><code>datasets</code> library:</strong> Loading NLP datasets in one line</li>
+<li><strong><code>evaluate</code> library:</strong> Computing metrics</li>
+<li><strong>Sentence Transformers:</strong> <code>sentence-transformers</code> library — semantic search, similarity</li>
+<li><strong>Mini Project:</strong> Fine-tune BERT for sentiment analysis on movie reviews</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 21 — Generative AI + LangChain + APIs</h1>
+<p><strong>Track:</strong> GenAI
+<strong>Duration:</strong> 28 days
+<strong>Dates:</strong> Jul 23 – Aug 19, 2027</p>
+<h3>📚 Week 1 (Jul 23–29): GenAI Fundamentals</h3>
+<ul>
+<li><strong>What are Large Language Models (LLMs)?</strong></li>
+<li>GPT architecture (decoder-only transformer)</li>
+<li>Pre-training on internet scale data</li>
+<li>RLHF (Reinforcement Learning from Human Feedback)</li>
+<li>Tokens: what they are, why LLMs think in tokens</li>
+<li><strong>Prompt Engineering (deep dive):</strong></li>
+<li>Zero-shot, few-shot, chain-of-thought prompting</li>
+<li>System prompts, user prompts, assistant turns</li>
+<li>Persona prompting, role assignment</li>
+<li>Temperature: <code>0</code> = deterministic, <code>2</code> = creative chaos</li>
+<li>Top-p (nucleus sampling), Top-k sampling</li>
+<li><strong>OpenAI API:</strong></li>
+<li><code>openai</code> Python library</li>
+<li><code>client.chat.completions.create()</code></li>
+<li>Roles: system, user, assistant</li>
+<li>Streaming responses</li>
+<li>Function calling / Tool use</li>
+<li>Vision capabilities (GPT-4V)</li>
+<li>Embeddings API: <code>text-embedding-3-small</code></li>
+<li><strong>Anthropic API (Claude):</strong> Similar structure, <code>anthropic</code> library</li>
+<li><strong>Google Gemini API:</strong> <code>google-generativeai</code> library</li>
+</ul>
+<h3>📚 Week 2 (Jul 30 – Aug 5): LangChain</h3>
+<ul>
+<li><strong>What is LangChain?</strong> Framework for building LLM-powered applications</li>
+<li><strong>Core components:</strong></li>
+<li><strong>Models:</strong> LLM wrappers (<code>ChatOpenAI</code>, <code>ChatAnthropic</code>, <code>ChatGoogleGenerativeAI</code>)</li>
+<li><strong>Prompts:</strong> <code>ChatPromptTemplate</code>, <code>PromptTemplate</code>, <code>FewShotPromptTemplate</code></li>
+<li><strong>Output Parsers:</strong> <code>StrOutputParser</code>, <code>JsonOutputParser</code>, <code>PydanticOutputParser</code></li>
+<li><strong>Chains:</strong> Connecting components with <code>|</code> (LCEL — LangChain Expression Language)</li>
+<li><strong>LCEL (LangChain Expression Language):</strong></li>
+<li><code>chain = prompt | model | parser</code></li>
+<li>Streaming, async, batch</li>
+<li><strong>Memory:</strong></li>
+<li><code>ConversationBufferMemory</code>, <code>ConversationSummaryMemory</code></li>
+<li>Implementing chat history</li>
+<li><strong>Document Loaders:</strong></li>
+<li><code>PyPDFLoader</code>, <code>TextLoader</code>, <code>WebBaseLoader</code>, <code>CSVLoader</code></li>
+<li><strong>Text Splitters:</strong></li>
+<li><code>RecursiveCharacterTextSplitter</code> — chunking documents</li>
+</ul>
+<h3>📚 Week 3 (Aug 6–12): RAG (Retrieval Augmented Generation)</h3>
+<ul>
+<li><strong>What is RAG?</strong> Making LLMs answer questions based on your own documents</li>
+<li><strong>RAG Pipeline:</strong></li>
+<li>Load documents</li>
+<li>Split into chunks</li>
+<li>Embed chunks (text → vector)</li>
+<li>Store in vector database</li>
+<li>On query: embed query, find similar chunks</li>
+<li>Send relevant chunks + query to LLM</li>
+<li>LLM answers based on retrieved context</li>
+<li><strong>Vector Databases:</strong></li>
+<li>FAISS (Facebook AI Similarity Search) — in-memory, fast</li>
+<li>Chroma — local persistent vector store</li>
+<li>Pinecone — cloud-based, production</li>
+<li><strong>Embeddings:</strong> <code>OpenAIEmbeddings</code>, <code>HuggingFaceEmbeddings</code></li>
+<li><strong>LangChain RAG chain:</strong></li>
+<li><code>RetrievalQA</code>, <code>ConversationalRetrievalChain</code></li>
+<li><strong>LangChain Agents:</strong></li>
+<li>What agents are: LLM that decides which tools to use</li>
+<li>Tools: search, calculator, Python REPL, custom tools</li>
+<li>ReAct (Reasoning + Acting) pattern</li>
+</ul>
+<h3>📚 Week 4 (Aug 13–19): Projects</h3>
+<ul>
+<li><strong>Build a PDF chatbot</strong> (upload PDF, ask questions about it)</li>
+<li><strong>Build a web search agent</strong> using LangChain + Tavily search</li>
+<li><strong>Build an AI-powered data analyst</strong> (upload CSV, ask questions in natural language)</li>
+<li><strong>Intro to LangGraph:</strong> For complex multi-agent workflows</li>
+<li><strong>Intro to LlamaIndex:</strong> Alternative to LangChain, great for RAG</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 22 — MLOps + Model Deployment</h1>
+<p><strong>Track:</strong> MLOps
+<strong>Duration:</strong> 21 days
+<strong>Dates:</strong> Aug 20 – Sep 9, 2027</p>
+<h3>📚 Week 1 (Aug 20–26): APIs + Docker</h3>
+<ul>
+<li><strong>FastAPI:</strong></li>
+<li>Building REST APIs for ML models</li>
+<li><code>@app.post()</code>, Pydantic models, async endpoints</li>
+<li>Serving a Scikit-learn or Keras model via API</li>
+<li>Auto-generated docs (Swagger UI)</li>
+<li><strong>Flask</strong> (brief): Simpler but less performant</li>
+<li><strong>Docker:</strong></li>
+<li>What containers are — reproducible environments</li>
+<li><code>Dockerfile</code>: <code>FROM</code>, <code>COPY</code>, <code>RUN</code>, <code>CMD</code>, <code>EXPOSE</code></li>
+<li>Building &amp; running containers</li>
+<li>Docker Compose for multi-container apps</li>
+<li>Why Docker is critical for deploying ML models</li>
+</ul>
+<h3>📚 Week 2 (Aug 27 – Sep 2): Cloud + Monitoring</h3>
+<ul>
+<li><strong>Cloud deployment (pick one):</strong></li>
+<li><strong>AWS:</strong> EC2 (virtual machine), S3 (file storage), Lambda (serverless), SageMaker (managed ML)</li>
+<li><strong>GCP:</strong> Cloud Run (serverless containers), Vertex AI</li>
+<li><strong>Azure:</strong> Azure ML</li>
+<li><strong>Render / Railway / Fly.io</strong> — simpler, free tier, great for side projects</li>
+<li><strong>Model versioning:</strong></li>
+<li>MLflow Model Registry</li>
+<li>DVC (Data Version Control) — versioning datasets</li>
+<li><strong>Monitoring:</strong></li>
+<li>Data drift: detecting when input distribution shifts</li>
+<li>Model drift: detecting when predictions become unreliable</li>
+<li>Evidently AI: drift detection library</li>
+</ul>
+<h3>📚 Week 3 (Sep 3–9): Streamlit + Full Deployment</h3>
+<ul>
+<li><strong>Streamlit:</strong></li>
+<li>Building ML web apps with pure Python</li>
+<li><code>st.title()</code>, <code>st.write()</code>, <code>st.dataframe()</code>, <code>st.pyplot()</code></li>
+<li><code>st.slider()</code>, <code>st.selectbox()</code>, <code>st.file_uploader()</code></li>
+<li>Deploying to Streamlit Community Cloud (free)</li>
+<li><strong>Gradio:</strong> Quick model demos, HuggingFace Spaces</li>
+<li><strong>CI/CD intro:</strong> GitHub Actions for automated testing + deployment</li>
+<li><strong>Mini Project:</strong> Deploy a complete ML app (model + Streamlit UI + Docker + cloud)</li>
+</ul>
+<hr />
+<h1>⏳ PHASE 23 — Capstone Projects + Portfolio</h1>
+<p><strong>Track:</strong> Final
+<strong>Duration:</strong> 30 days
+<strong>Dates:</strong> Sep 10 – Oct 9, 2027</p>
+<h3>📚 Your 3 Capstone Projects</h3>
+<p><strong>Project 1: Full-Stack ML Web App (Week 1–2)</strong>
+- React frontend + Node/Express backend + ML model (Scikit-learn or DL)
+- Example: Loan approval predictor / Salary estimator / Sentiment analyzer
+- Deployed on cloud with Docker</p>
+<p><strong>Project 2: Deep Learning Application (Week 2–3)</strong>
+- Computer Vision OR NLP
+- Example: Real-time face emotion detection / Resume parser with NLP + BERT / Custom image classifier for your own use case
+- TensorFlow or PyTorch, deployed via FastAPI + Streamlit</p>
+<p><strong>Project 3: GenAI Application (Week 3–4)</strong>
+- LangChain + RAG + OpenAI/Anthropic API
+- Example: Personal document QA bot / AI code reviewer / Custom chatbot for a domain
+- Full deployment with Streamlit or React frontend</p>
+<h3>GitHub Portfolio</h3>
+<ul>
+<li>Clean README for every project</li>
+<li>Architecture diagram</li>
+<li>Demo video / live link</li>
+<li>Tech stack badges</li>
+<li>Results / metrics shown</li>
+</ul>
+<hr />
+<hr />
+<h2>📊 COMPLETE LIBRARY REFERENCE</h2>
+<h3>Python Data Science Stack</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Phase</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NumPy</td>
+<td>8</td>
+<td>Numerical arrays, math, linear algebra</td>
+</tr>
+<tr>
+<td>Pandas</td>
+<td>9</td>
+<td>Data loading, cleaning, analysis</td>
+</tr>
+<tr>
+<td>Matplotlib</td>
+<td>10</td>
+<td>Static plotting</td>
+</tr>
+<tr>
+<td>Seaborn</td>
+<td>10</td>
+<td>Statistical visualization</td>
+</tr>
+<tr>
+<td>Plotly</td>
+<td>10</td>
+<td>Interactive charts</td>
+</tr>
+<tr>
+<td>SQLite3</td>
+<td>11</td>
+<td>SQL from Python</td>
+</tr>
+<tr>
+<td>SQLAlchemy</td>
+<td>11</td>
+<td>ORM for databases</td>
+</tr>
+<tr>
+<td>SciPy</td>
+<td>12</td>
+<td>Scientific computing, stats tests</td>
+</tr>
+</tbody>
+</table>
+<h3>Machine Learning Stack</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Phase</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scikit-learn</td>
+<td>13–15</td>
+<td>All classical ML algorithms</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td>13</td>
+<td>Gradient boosting, Kaggle king</td>
+</tr>
+<tr>
+<td>LightGBM</td>
+<td>13</td>
+<td>Fast gradient boosting</td>
+</tr>
+<tr>
+<td>CatBoost</td>
+<td>13</td>
+<td>Gradient boosting for categorical data</td>
+</tr>
+<tr>
+<td>imbalanced-learn</td>
+<td>14</td>
+<td>SMOTE, resampling</td>
+</tr>
+<tr>
+<td>SHAP</td>
+<td>15</td>
+<td>Model interpretability</td>
+</tr>
+<tr>
+<td>MLflow</td>
+<td>15</td>
+<td>Experiment tracking</td>
+</tr>
+<tr>
+<td>Optuna</td>
+<td>15</td>
+<td>Hyperparameter optimization</td>
+</tr>
+<tr>
+<td>ydata-profiling</td>
+<td>14</td>
+<td>Auto EDA</td>
+</tr>
+</tbody>
+</table>
+<h3>Deep Learning Stack</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Phase</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TensorFlow</td>
+<td>17</td>
+<td>Google's DL framework</td>
+</tr>
+<tr>
+<td>Keras</td>
+<td>17</td>
+<td>High-level TF API</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td>18</td>
+<td>Research DL framework</td>
+</tr>
+<tr>
+<td>torchvision</td>
+<td>18–19</td>
+<td>Image datasets + pretrained models</td>
+</tr>
+<tr>
+<td>OpenCV</td>
+<td>19</td>
+<td>Image/video processing</td>
+</tr>
+<tr>
+<td>Ultralytics</td>
+<td>19</td>
+<td>YOLO object detection</td>
+</tr>
+</tbody>
+</table>
+<h3>NLP Stack</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Phase</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NLTK</td>
+<td>20</td>
+<td>Classic NLP toolkit</td>
+</tr>
+<tr>
+<td>spaCy</td>
+<td>20</td>
+<td>Industrial NLP</td>
+</tr>
+<tr>
+<td>Gensim</td>
+<td>20</td>
+<td>Word2Vec, topic modeling</td>
+</tr>
+<tr>
+<td>HuggingFace Transformers</td>
+<td>20</td>
+<td>BERT, GPT, all modern models</td>
+</tr>
+<tr>
+<td>HuggingFace Datasets</td>
+<td>20</td>
+<td>NLP dataset loading</td>
+</tr>
+<tr>
+<td>Sentence-Transformers</td>
+<td>20</td>
+<td>Semantic similarity</td>
+</tr>
+<tr>
+<td>BeautifulSoup</td>
+<td>20</td>
+<td>Web scraping for text data</td>
+</tr>
+</tbody>
+</table>
+<h3>GenAI Stack</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Phase</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>openai</td>
+<td>21</td>
+<td>OpenAI GPT API</td>
+</tr>
+<tr>
+<td>anthropic</td>
+<td>21</td>
+<td>Claude API</td>
+</tr>
+<tr>
+<td>LangChain</td>
+<td>21</td>
+<td>LLM application framework</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td>21</td>
+<td>Multi-agent workflows</td>
+</tr>
+<tr>
+<td>FAISS</td>
+<td>21</td>
+<td>Vector similarity search</td>
+</tr>
+<tr>
+<td>Chroma</td>
+<td>21</td>
+<td>Local vector database</td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td>21</td>
+<td>RAG framework</td>
+</tr>
+</tbody>
+</table>
+<h3>Deployment Stack</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Phase</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FastAPI</td>
+<td>22</td>
+<td>Production ML APIs</td>
+</tr>
+<tr>
+<td>Streamlit</td>
+<td>22</td>
+<td>Quick ML web apps</td>
+</tr>
+<tr>
+<td>Gradio</td>
+<td>22</td>
+<td>Model demos</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>22</td>
+<td>Containerization</td>
+</tr>
+<tr>
+<td>Uvicorn</td>
+<td>22</td>
+<td>ASGI server for FastAPI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🗓️ FULL TIMELINE CALENDAR</h2>
+<pre><code>APRIL 2026
+  Apr 22 →  Phase 6 starts (Python fundamentals - Harry's course)
+
+MAY 2026
+  May 1  →  Phase 2 starts (JavaScript Fundamentals)
+  May 26 →  Phase 6 ends (Python fundamentals)
+  May 27 →  Phase 7 starts (Python Advanced + OOP)
+  May 28 →  Phase 2 ends (JavaScript Fundamentals)
+  May 29 →  Phase 3 starts (Advanced JavaScript)
+
+JUNE 2026
+  Jun 16 →  Phase 7 ends (Python Advanced + OOP)
+  Jun 18 →  Phase 3 ends (Advanced JavaScript)
+  Jun 19 →  Phase 4 starts (React.js)
+
+JULY 2026
+  Jul 9  →  Phase 4 ends (React.js)
+  Jul 10 →  Phase 5 starts (Node + Express + MongoDB)
+  Jul 30 →  Phase 5 ends (Backend complete 🎉)
+  Jul 31 →  Phase 8 starts (NumPy)
+
+AUGUST 2026
+  Aug 13 →  Phase 8 ends (NumPy)
+  Aug 14 →  Phase 9 starts (Pandas)
+
+SEPTEMBER 2026
+  Sep 3  →  Phase 9 ends (Pandas)
+  Sep 4  →  Phase 10 starts (Data Visualization)
+  Sep 24 →  Phase 10 ends
+  Sep 25 →  Phase 11 starts (SQL)
+
+OCTOBER 2026
+  Oct 15 →  Phase 11 ends (SQL)
+  Oct 16 →  Phase 12 starts (Statistics &amp; Math for ML)
+  Nov 12 →  Phase 12 ends
+
+NOVEMBER 2026
+  Nov 13 →  Phase 13 starts (ML Fundamentals + Sklearn)
+
+DECEMBER 2026
+  Dec 24 →  Phase 13 ends (ML Fundamentals) 🎄
+  Dec 25 →  Phase 14 starts (Feature Engineering)
+
+JANUARY 2027
+  Jan 14 →  Phase 14 ends
+  Jan 15 →  Phase 15 starts (Advanced ML)
+
+FEBRUARY 2027
+  Feb 11 →  Phase 15 ends
+  Feb 12 →  Phase 16 starts (Neural Networks from Scratch)
+
+MARCH 2027
+  Mar 4  →  Phase 16 ends
+  Mar 5  →  Phase 17 starts (TensorFlow + Keras)
+
+APRIL 2027
+  Apr 8  →  Phase 17 ends
+  Apr 9  →  Phase 18 starts (PyTorch)
+
+MAY 2027
+  May 6  →  Phase 18 ends
+  May 7  →  Phase 19 starts (Computer Vision)
+
+JUNE 2027
+  Jun 10 →  Phase 19 ends
+  Jun 11 →  Phase 20 starts (NLP + Transformers)
+
+JULY 2027
+  Jul 22 →  Phase 20 ends (NLP complete 🎉)
+  Jul 23 →  Phase 21 starts (GenAI + LangChain)
+
+AUGUST 2027
+  Aug 19 →  Phase 21 ends
+  Aug 20 →  Phase 22 starts (MLOps)
+
+SEPTEMBER 2027
+  Sep 9  →  Phase 22 ends
+  Sep 10 →  Phase 23 starts (Capstone Projects)
+
+OCTOBER 2027
+  Oct 9  →  FULL SYLLABUS COMPLETE 🚀🎉
+</code></pre>
+<hr />
+<h2>💡 TIPS FOR FOLLOWING THIS SYLLABUS</h2>
+<ol>
+<li><strong>Don't skip phases</strong> — each one is a prerequisite for the next</li>
+<li><strong>Code every single day</strong> — even 30 mins beats 4 hours on Sunday</li>
+<li><strong>Push everything to GitHub</strong> — your commit history IS your portfolio</li>
+<li><strong>Do the mini projects</strong> — they're more valuable than finishing videos faster</li>
+<li><strong>When stuck, spend 30 mins yourself first, then ask</strong> — builds problem-solving muscle</li>
+<li><strong>Kaggle from Phase 13 onward</strong> — competitions teach what no course can</li>
+<li><strong>Read 1 ML paper per month from Phase 13</strong> — arxiv.org is free</li>
+<li><strong>Twitter/X + LinkedIn ML community</strong> — follow practitioners, see what's being built</li>
+</ol>
+<hr />
+<p><em>Last updated: April 22, 2026 | Total phases: 23 | Total duration: ~18 months</em></p>
+
+<script>
+  // Auto-number h2 ids and build TOC
+  const toc = document.getElementById('toc-panel');
+  const heads = document.querySelectorAll('h2');
+  heads.forEach((h, i) => {
+    const id = 'sec-' + i;
+    h.id = id;
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = h.textContent;
+    a.onclick = () => toc.classList.remove('open');
+    toc.appendChild(a);
+  });
+</script>
+</body>
+</html>

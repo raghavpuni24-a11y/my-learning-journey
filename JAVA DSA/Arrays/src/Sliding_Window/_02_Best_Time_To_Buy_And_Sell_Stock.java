@@ -8,23 +8,26 @@ package Sliding_Window;
 public class _02_Best_Time_To_Buy_And_Sell_Stock {
     public static int Max_Profit(int[] arr){
        int max_profit=0;
-       int best_price_to_buy=arr[0];
+       int best_price_to_buy=arr[0];  // Initially we have bought the stock at day1 -- arr[0]
         for (int i = 1; i < arr.length; i++) {
-            if(best_price_to_buy < arr[i]){    //  assuming today is the
-                // sell day -- if I have bought that stock on that day and I am selling it today then check if there
-                // is a profit or loss....
-                max_profit=Math.max(max_profit,(arr[i]-best_price_to_buy));
-            }
-                  // finding the best price to buy the stock --- the min possible rice is the best day to buy stock
+
+            //  assuming today is the sell day -- if I have bought that stock on that day,and I am selling it today
+            //  then check if there is a profit or loss....
+            max_profit=Math.max(max_profit,(arr[i]-best_price_to_buy));  // last price when I have bought the stock  - current day price if I sell it today then the max profit will be...
+
+            // finding the best price to buy the stock --- the min possible price is the best day to buy stock
             // till now... the current day
-                 best_price_to_buy=Math.min(arr[i],best_price_to_buy);
+            best_price_to_buy=Math.min(arr[i],best_price_to_buy);
+
+
+            // jo best time to buy stock rahega wo to hamesha sabse kam price hi rahega but max profit change hote rahega  
 
 
         }
         return max_profit;
     }
     public static void main(String[] args) {
-        int[] arr={7,1,5,3,6,4};
+        int[] arr={7,6,4,3,1};
         System.out.println(Max_Profit(arr));
 
     }
