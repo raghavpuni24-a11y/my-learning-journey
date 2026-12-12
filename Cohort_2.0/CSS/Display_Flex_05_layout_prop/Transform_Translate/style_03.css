@@ -1,0 +1,52 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+#main{
+    height: 100%;
+    width: 100%;
+    background-color: rgb(44, 21, 44);
+    padding: 20px;
+    position: relative;
+}
+#main:hover #box2{
+    transform: rotate(90deg);
+    /* top: 0; */
+    transition: all ease 1s;
+}
+.box1{
+    height: 300px;
+    width: 300px;
+    border-radius: 30px;
+    background-color: red;
+    overflow: hidden;
+}
+.box1 img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+.bottom{
+    /* here the div bottom's area is outside the box1 parent div area and the img's border are out of the curved edges of the parent div box1; to make everything that is overflowing/appearing out of the parent div area -- overflowing prop is used */
+    height: 100px;
+    width: 100%;
+    background-color: blue;
+}
+#box2{
+    height: 300px;
+    width: 300px;
+    background-color: burlywood;
+    margin-top: 20px;
+    position: absolute;
+}
+#box2:hover{
+    background-color:rgb(90, 45, 104);
+    transition: all ease 1s;
+    bottom: 0;
+}

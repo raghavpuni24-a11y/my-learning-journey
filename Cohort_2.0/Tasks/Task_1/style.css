@@ -1,0 +1,16 @@
+*{
+    margin: 0;
+    border: 0;
+    box-sizing:border-box ;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+.div_1{
+    height: 100px;
+    width: 100%;
+    background-color: midnightblue;
+    text-align: center;
+    
+}

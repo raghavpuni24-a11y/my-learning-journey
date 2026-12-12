@@ -1,0 +1,17 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+#img1{
+    height: 100%;
+    width: 100%;
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhOlT0Copj5C109opCjDsyzsTgkKcx5zQlcj1Ncz4HVw&s=10);
+    background-size:cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}

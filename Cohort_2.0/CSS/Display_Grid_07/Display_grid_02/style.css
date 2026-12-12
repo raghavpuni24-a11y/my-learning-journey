@@ -1,0 +1,28 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+#parent{
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    display: grid;
+    grid-template-columns: 25% 25% 25% 25%; /*  this will divide the screen in column layout in 4 25% area columns */
+    grid-template-rows: 50% 50%;
+}
+.box{
+    background-color: aqua;
+    border: 2px solid white;
+}
+.box:nth-child(2n){
+    background-color: green;
+}
+.box:nth-child(2n-1){
+    background-color: red;
+}

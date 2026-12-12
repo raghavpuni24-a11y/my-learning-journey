@@ -1,0 +1,56 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+//  mixin is like a basic funtion which we can use to avoid code duplication
+@mixin flexCenter(){
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+// bg-color is a variable which can be used to change the var prop inline in a mixin and var is always defined prefixing with $
+@mixin button_fn($bg-color){
+    padding: 20px 30px ;
+    background-color: $bg-color;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+}
+main{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    // Calling mixin instead if writing code again
+    @include flexCenter();
+    
+    // Nesting
+    section{
+        height: 50vh;
+        width: 50vw;
+        background-color: burlywood;
+        @include flexCenter();
+        flex-direction: column;
+        gap: 20px;
+
+        h1{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 50px;
+        }
+
+        #b1{
+            @include button_fn(rgb(36, 90, 55));
+        }
+        #b2{
+            @include button_fn(rgb(27, 24, 79));
+        }
+    }
+    
+}

@@ -1,0 +1,21 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+#box1{
+    height: 200px;
+    width: 200px;
+    background-color: olive;
+    margin-left: 50px;   /* Imaginary space OUTSIDE the container -- the gap between your pizza box and the other pizza boxes on the table. More margin means you push the other boxes away. Your box stays the same size. */
+    margin-bottom: 50px;
+    padding: 120px ;        /* Imaginary space INSIDE  the container -- the empty cardboard gap inside the box, around the pizza. More padding means the pizza floats in the middle of a bigger box. The box itself grows. */
+
+    /* BORDER */
+    border: 5px solid brown;
+    border-radius: 10px;
+}

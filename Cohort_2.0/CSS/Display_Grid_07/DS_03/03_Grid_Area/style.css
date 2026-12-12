@@ -1,0 +1,39 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+main{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: 60px 1fr 60px;
+    /* Now in grid area : just draft a rough sletch of layout of ur website */
+    grid-template-areas: "header header"
+                         "aside section"
+                         "footer footer"
+    ;
+}
+header{
+    background-color: darkblue;
+    grid-area: header;
+}
+aside{
+    background-color: darkslategray;
+    grid-area: aside;
+}
+section{
+    background-color: darkolivegreen;
+    grid-area: section;
+}
+footer{
+    background-color: darkslateblue;
+    grid-area: footer;
+}

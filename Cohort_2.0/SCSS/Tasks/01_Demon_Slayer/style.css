@@ -1,0 +1,72 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  height: 100%;
+  width: 100%;
+  background-color: black;
+  display: flex;
+  padding: 10px;
+  gap: 10px;
+}
+main .boxes {
+  border-radius: 10px;
+  flex-grow: 1;
+  transition: flex-grow cubic-bezier(0.19, 1, 0.22, 1) 2s;
+}
+main #section1 {
+  height: 100%;
+  width: 20px;
+  background-color: darkblue;
+  border: 2px rgb(0, 0, 0) solid;
+  background-position: center;
+  background-size: cover;
+  background-image: url(https://i.pinimg.com/736x/df/a1/1c/dfa11c4f6b882c80523c466185834dfa.jpg);
+}
+main #section2 {
+  height: 100%;
+  width: 20px;
+  background-color: rgb(85, 60, 5);
+  border: 2px rgb(0, 0, 0) solid;
+  background-position: center;
+  background-size: cover;
+  background-image: url(https://i.pinimg.com/1200x/8b/9b/ea/8b9bea38225fe3bcfb7af9b1cf2f7b51.jpg);
+}
+main #section3 {
+  height: 100%;
+  width: 20px;
+  background-color: rgb(6, 59, 5);
+  border: 2px rgb(0, 0, 0) solid;
+  background-position: center;
+  background-size: cover;
+  background-image: url(https://i.pinimg.com/736x/29/de/ad/29deadf45c05a6a37d3f1e2b97512d23.jpg);
+}
+main #section4 {
+  height: 100%;
+  width: 20px;
+  background-color: rgb(37, 6, 76);
+  border: 2px rgb(0, 0, 0) solid;
+  background-position: center;
+  background-size: cover;
+  background-image: url(https://i.pinimg.com/736x/ad/da/fb/addafbea77d64bd617b14b32279d5512.jpg);
+}
+main #section5 {
+  height: 100%;
+  width: 20px;
+  background-color: rgb(59, 7, 7);
+  border: 2px rgb(0, 0, 0) solid;
+  background-position: center;
+  background-size: cover;
+  background-image: url(https://i.pinimg.com/736x/b0/db/0a/b0db0a9d096d09aec071af4f670fd7eb.jpg);
+}
+main .boxes:hover {
+  flex-grow: 3;
+}/*# sourceMappingURL=style.css.map */

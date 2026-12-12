@@ -1,0 +1,74 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    width: 100%;
+    height: 100%;
+}
+#div1{
+    width: 100%;
+    height: 1200px;
+    background-color: rgb(173, 164, 153);
+}
+#div2{
+    width: 100%;
+    height: 1200px;
+    background-color: rgb(106, 128, 81);
+}
+/* }top, left, bottom, right works only on the element which has enabled positions */
+/* position - absolute, relative, fixed , sticky  */
+
+/* SCENARIO - pen under on a book */
+/*
+--> Absolute - pen book ke upar hi uth jae aur vo uske dimension se hi bahar aa gaya to it can move anywhere it wants 
+--> Relative -- vo dusre element se upar to uth gaya means it can change its position now but the boundaries are still there, so now it can move only around the inner area of the boundary only of the parent/adjacent element - pen is absolute(child) and the book is relative(parent) 
+--> 
+
+*/
+#car1{
+    /* ABSOLUTE */
+    height: 100px;
+    width: 100px;
+    background-color: blue;
+    position: absolute;
+    top: 50px;
+    left: 150px;
+}
+#car2{
+    height: 120px;
+    width: 120px;
+    background-color: rgb(181, 125, 40);
+}
+#car3{
+    /* STICKY --> it will stick to its position when it hits 20 px from top and then vanishes or get scrolled when the parent's jurisdiction ends  */
+    height: 140px;
+    width: 140px;
+    background-color: rgb(32, 152, 92);
+    position: sticky;
+    top: 20px;
+}
+/* RELATIVE */
+#car4{   /*  book */
+    height: 160px;
+    width: 160px;
+    background-color: rgb(78, 73, 12);
+    position: relative; 
+}
+#bike1{    /*  pen */
+    height: 40px;
+    width: 40px;
+    background-color: rgb(98, 17, 70);
+    position: absolute;
+    left: 80%;
+}
+#car5{
+    /* FIXED */
+    height: 160px;
+    width: 160px;
+    background-color: rgb(65, 12, 78);
+    position: fixed;
+    top: 40%;
+    left: 40%;
+}

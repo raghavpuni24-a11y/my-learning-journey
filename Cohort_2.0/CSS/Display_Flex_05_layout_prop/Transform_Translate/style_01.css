@@ -1,0 +1,24 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+#box1{
+    height: 200px;
+    width: 200px;
+    background-color: black;
+    /* to place the box on center */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* this will not place the box in the centre */
+    /* tranform translate let u translate the box in respect of its own height and width */
+    transform: translate(-50%,-50%);
+    /* this will translate in X and Y axis -- in negative direction but respective of its own size-- 50% of 200px is 100px -- so 100px to left and top  */
+
+}

@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    
+}
+#main{
+    display: flex;
+    flex-wrap: nowrap;
+    background-color: black;
+    height: 300px;
+    margin-bottom: 50px;
+    /* width of main is smaller than the divs , as it scrollable horizontally , the black color appears only to the visible front window  */
+    /* to make black appear till the very end of the divs or the width of parent main to be as equal to the extreme end of divs */
+    overflow: auto;
+    /* overflow auto will make it scrollable but if to remove the scrollbar --- use webkit scrollbar */
+}
+/* to hide the scrollbar */
+#main::-webkit-scrollbar{
+    display: none;
+}
+#box1{
+    height: 200px;
+    width: 200px;
+    background-color: aqua;
+    border: 3px black solid;
+    flex-shrink: 0;
+}
+#box2{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(211, 136, 103);
+        border: 3px black solid;
+    flex-shrink: 0;
+
+}
+#box3{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(173, 139, 80);
+        border: 3px black solid;
+    flex-shrink: 0;
+
+}
+#box4{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(35, 89, 16);
+    border: 3px black solid;
+}
+#box5{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(6, 37, 32);
+    border: 3px black solid;
+}
+#box6{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(41, 48, 105);
+    border: 3px black solid;
+}
+#box7{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(34, 113, 198);
+    border: 3px black solid;
+}
+#box8{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(14, 16, 65);
+    border: 3px black solid;
+}
+#box9{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(86, 42, 64);
+    border: 3px black solid;
+}
+#box10{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(255, 0, 217);
+    border: 3px black solid;
+}
+
+/* to change the color of the scrollbar and its background */
+#main2{
+    display: flex;
+    flex-wrap: nowrap;
+    background-color: black;
+    height: 300px;
+    margin-bottom: 50px;
+    overflow: auto;
+    
+}
+/* to change the bckg of scrollbar */
+#main2::-webkit-scrollbar{
+    background-color: brown;
+    height: 40px;
+}
+#main2::-webkit-scrollbar-thumb{
+    background-color: hsl(350, 100%, 88%);
+}

@@ -1,0 +1,32 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+#b1 {
+  padding: 20px 30px;
+  border: none;
+  background-color: blue;
+  font-size: 20px;
+  color: white;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 30px;
+}
+
+#b2 {
+  padding: 20px 30px;
+  border: none;
+  background-color: burlywood;
+  font-size: 30px;
+  color: blue;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 30px;
+}/*# sourceMappingURL=style.css.map */

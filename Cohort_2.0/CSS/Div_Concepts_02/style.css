@@ -1,0 +1,29 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+#box1{
+    height: 200px;
+    width: 200px;
+    background: linear-gradient(to right,brown,purple);
+}
+#box2{
+    height: 200px;
+    width: 200px;
+    background: linear-gradient(to right bottom ,green,blue);
+}
+#box3{
+    height: 200px;
+    width: 200px;
+    background: radial-gradient(brown,red,orange,yellow,black);
+}
+#box4{
+    height: 200px;
+    width: 200px;
+    background: conic-gradient(black 40%,purple);
+}

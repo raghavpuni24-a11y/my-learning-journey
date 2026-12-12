@@ -1,0 +1,16 @@
+@import "button"; // importing the partial file, not the mixin
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    height: 100%;
+    width: 100%;
+}
+#b1{
+    @include button_style(blue, white,20px) // here include the mixin inside the partial file
+}
+#b2{
+    @include button_style(burlywood, blue, 30px)
+}

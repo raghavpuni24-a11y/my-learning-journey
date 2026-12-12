@@ -1,0 +1,28 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: black;
+}
+.box{
+    height: 200px;
+    width: 200px;
+    background-color: crimson;
+    border: 2px white solid;
+}
+/* tagging directly as child */
+.box:nth-child(2n-1){   /* can put formulae in it or can tag particularly also */
+    background-color: lightgreen;
+}
+.box:nth-child(2){ /* can tag any particular child also */
+    background-color: chartreuse;
+}
+.box:nth-last-child(2){
+    /* can reverse the order of tagging the child  */
+    background-color: blue;
+}

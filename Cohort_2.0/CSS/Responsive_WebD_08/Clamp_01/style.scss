@@ -1,0 +1,21 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+//  100vw is the total width of the html screen -- 
+// if 1900px is the width then 100vw=1900px
+// 1vw =19px
+// function clamp -- sets upper and lower limit to anyobject in resepective to its vw
+// clamp(lowerlimit, value, upperlimit
+html{
+    font-size: clamp(14px, 1vw, 18px); // can't go beyond 14px and above 18px
+} 
+h1{
+    font-size: 10rem; // now 1vw is 19px but the upper limit is 18px so despite of the vw of the html, it can't be 19px, it will stick to 18px
+}
