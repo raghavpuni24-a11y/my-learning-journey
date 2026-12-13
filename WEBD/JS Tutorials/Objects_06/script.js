@@ -91,6 +91,22 @@ Object.entries(std3).forEach(function(val){
     console.log(val[0]+ " : "+val[1]); // output will be same but only the formatting will be different
 });
 
+// freeze property - u can't change the fields of the obj after freezing it 
+Object.freeze(std3); // now try to change it, it won't happen -- netiher can add nor can remove or update
+std3.age=69;
+
+// seal property -- e can update or remove the existing properties but can't add new ones
+let std4={
+    name:"Raghav",
+    age:20,
+    branch:"AIDS",
+    sem:5,
+};
+Object.freeze(std4);
+std4.name="Prince";// this is valid 
+std4.subject ="M-3"; // this will not reflect 
+
+ 
 
 
 
