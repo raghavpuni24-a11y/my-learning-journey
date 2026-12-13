@@ -1,0 +1,62 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  
+}
+@mixin sec_style($color){
+    height: 100%;
+    width: 20px;
+    background-color: $color;
+    border: 2px rgb(0, 0, 0) solid;
+    background-position: center;
+    background-size: cover;
+}
+main{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+
+    .boxes {
+        border-radius: 10px;
+        flex-grow: 1;
+        transition:flex-grow cubic-bezier(0.19, 1, 0.22, 1) 2s;
+    }
+    #section1{
+        @include sec_style(darkblue );
+        background-image: url(./Zenitsu.jpg);
+    }
+    #section2{
+        @include sec_style(rgb(85, 60, 5) );
+        background-image: url(./Rengoku.jpg);
+    }
+    #section3{
+        @include sec_style(rgb(6, 59, 5) );
+        background-image: url(./Akaza.jpg);
+    }
+    #section4{
+        @include sec_style(rgb(37, 6, 76) ); 
+        background-image: url(./Tanjiro.jpg);
+    }
+    #section5{
+        @include sec_style(rgb(59, 7, 7) );
+        background-image: url(./Inosuke.jpg);
+    }
+
+    @media (hover: hover) {
+        .boxes:hover{ flex-grow: 3; }
+    }
+    @media (max-width: 600px) {
+        main{ flex-direction: column; }
+    }
+    
+    
+}
