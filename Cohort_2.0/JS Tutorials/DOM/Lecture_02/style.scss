@@ -1,0 +1,28 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    color: white;
+}
+body{
+    background-color: black;
+}
+#box{
+    height: 200px;
+    width: 200px;
+    margin: 20px;
+    background-color: white;
+}
+button{
+    padding: 20px 40px;
+    margin: 30px;
+    background-color: burlywood;
+}
+button:active{
+    scale: 0.90;
+}

@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #111;
+  color: #fff;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+main {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  background-color: transparent;
+  overflow: hidden;
+}
+main .reels_top_nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  z-index: 10;
+}
+main .reels_top_nav button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+main .reels_top_nav .tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+main .reels_top_nav .tabs .friends_tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.75;
+}
+main .reels_top_nav .tabs .friends_tab .friend_avatars {
+  display: flex;
+}
+main .reels_top_nav .tabs .friends_tab .friend_avatars img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border: 1.5px solid #000;
+  margin-left: -6px;
+}
+main .reels_top_nav .tabs .friends_tab .friend_avatars img:first-child {
+  margin-left: 10px;
+}
+main .reels {
+  width: 100%;
+  height: calc(100% - 56px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+main .reels .reel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+main .reels .reel .reel_bg {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+main .reels .reel .right_action_bar {
+  position: absolute;
+  right: 12px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+main .reels .reel .right_action_bar .action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+main .reels .reel .right_action_bar .action h6 {
+  background: none;
+  border: none;
+  font-weight: 300;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  pointer-events: none;
+}
+main .reels .reel .right_action_bar .action h6 .love {
+  color: red;
+}
+main .reels .reel .right_action_bar .action button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  pointer-events: none;
+  cursor: pointer;
+}
+main .reels .reel .right_action_bar .action span {
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+}
+main .reels .reel .right_action_bar .like_action h6 {
+  background: none;
+  border: none;
+  font-weight: 300;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  pointer-events: none;
+  margin-left: 3px;
+}
+main .reels .reel .right_action_bar .like_action .love {
+  background: linear-gradient(rgb(190, 58, 120), red);
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+main .reels .reel .right_action_bar .like_action span {
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+}
+main .reels .reel .bottom_creator_info {
+  position: absolute;
+  left: 12px;
+  right: 76px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+main .reels .reel .bottom_creator_info .creator_row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+main .reels .reel .bottom_creator_info .creator_row img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border: 1.5px solid #fff;
+}
+main .reels .reel .bottom_creator_info .creator_row span {
+  font-size: 14px;
+  font-weight: 600;
+}
+main .reels .reel .bottom_creator_info .creator_row button {
+  background: none;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  color: #fff;
+  padding: 6px 15px;
+  font-size: 15px;
+  font-weight: 300;
+  cursor: pointer;
+}
+main .reels .reel .bottom_creator_info .caption {
+  font-size: 14px;
+}
+main .bottom_app_nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  background: linear-gradient(rgb(20, 14, 14), rgb(13, 12, 12));
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+main .bottom_app_nav button {
+  background: none;
+  border: none;
+  color: #ada1a1;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main .bottom_app_nav .active {
+  background-color: rgb(38, 37, 37);
+  padding: 6px 18px;
+  border-radius: 20px;
+}
+main .bottom_app_nav .msg_btn {
+  position: relative;
+}
+main .bottom_app_nav .msg_btn::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: -2px;
+  width: 6px;
+  height: 6px;
+  background-color: #ff3040;
+  border-radius: 50%;
+}
+main .bottom_app_nav .profile_btn img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}/*# sourceMappingURL=style.css.map */

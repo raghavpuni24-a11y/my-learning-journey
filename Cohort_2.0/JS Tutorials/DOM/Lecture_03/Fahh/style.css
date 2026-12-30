@@ -1,0 +1,38 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: #00031b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#btn {
+  position: relative;
+  z-index: 10; /* keeps button above the boxes */
+  padding: 14px 32px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #7c3aed99;
+}
+
+#btn:active {
+  transform: scale(0.95);
+}
+

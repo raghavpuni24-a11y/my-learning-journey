@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  color: white;
+}
+
+body {
+  background-color: black;
+}
+
+#box1 {
+  height: 100px;
+  width: 100px;
+  background-color: blue;
+  margin-top: 50px;
+}
+
+button {
+  margin-top: 50px;
+  padding: 20px 50px;
+}/*# sourceMappingURL=style.css.map */
